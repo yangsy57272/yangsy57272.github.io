@@ -3,615 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photography — Shiyi Yang (Wendy)</title>
+<title>The Film Archive — Shiyi Yang (Wendy)</title>
 <meta name="description" content="Photography by Shiyi Yang (Wendy) — 72 photographs across four collections: Istanbul, Gongqing Forest Park, the West Bund at blue hour, and single frames in between.">
 <meta name="theme-color" content="#1c342f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Photography — Shiyi Yang (Wendy)">
+<meta property="og:title" content="The Film Archive — Shiyi Yang (Wendy)">
 <meta property="og:description" content="Four collections: Istanbul between two continents, a forest park at half past four, blue hour on the West Bund, and field notes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c342f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23e4bc91' text-anchor='middle'%3ESY%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="gallery.css?v=2">
+<link rel="stylesheet" href="gallery.css?v=3">
 <link rel="stylesheet" href="music.css">
 <link rel="stylesheet" href="interactions.css">
-<link rel="stylesheet" href="atelier.css?v=2">
 <script src="music.js" defer></script>
 <script src="interactions.js" defer></script>
-<script src="atelier.js?v=1" defer></script>
+<link rel="stylesheet" href="archive/shared.css">
+<script type="module" src="archive/film.js"></script>
 </head>
-<body class="gallery-with-music" data-gallery-view="conveyor">
-
-<div id="progress-bar"></div>
-
+<body class="gallery-with-music film-page">
+<div id="progress-bar" aria-hidden="true"></div>
+<a class="film-skip" href="#archive-index">Skip to the film rolls</a>
 <nav aria-label="Main navigation">
   <a class="logo" href="index.html">Wendy<span> / Shiyi Yang</span></a>
   <button id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
   <ul id="nav-menu">
+    <li><a href="index.html#wendys-desk">Wendy’s Desk</a></li>
     <li><a href="index.html#curiosity">Little things</a></li>
     <li><a href="index.html#achievements">Growth</a></li>
     <li><a href="index.html#research">Projects</a></li>
     <li><a href="index.html#music">Music</a></li>
-    <li><a href="photography.html" aria-current="page">Photographs</a></li>
+    <li><a href="photography.html" aria-current="page">Film Archive</a></li>
     <li><a href="index.html#contact">Say hello ↗</a></li>
   </ul>
 </nav>
-
-<header id="photo-hero">
-  <span class="gallery-hero-index" aria-hidden="true">01—04 / the places between</span>
-  <div class="inner">
-    <div class="hero-kicker">A visual notebook · photography</div>
-    <h1>Places I went.<br><em>Things I noticed.</em></h1>
-    <p class="lede">I went to Istanbul with a robotics team. Between matches, I carried a camera. Back in Shanghai, I kept looking: at a forest in the afternoon, at the river after sunset, at the birds in between.</p>
-    <p class="gallery-edition"><span id="count-total">72</span> photographs &nbsp; / &nbsp; four collections</p>
-    <div class="hero-actions">
-      <a class="hero-btn" href="#istanbul">Begin wandering <span aria-hidden="true">↓</span></a>
-      <button class="hero-btn ghost" id="btn-random" type="button">Find me a photograph ↗</button>
-      <button class="text-button" id="btn-slideshow" type="button">Play a slow slideshow</button>
+<main id="film-main">
+  <header class="film-entrance film-width">
+    <div class="film-intro-copy">
+      <p class="archive-kicker film-masthead">An Archive of Becoming <span>Photography by Wendy Yang</span></p>
+      <div class="film-title-mask"><h1>The Film<br><em>Archive.</em></h1></div>
+      <p class="film-subtitle">The things I noticed along the way.</p>
+      <p class="film-lede">I went to Istanbul with a robotics team. Between matches, I carried a camera. Back in Shanghai, I kept looking: at a forest in the afternoon, at the river after sunset, at the birds in between.</p>
+      <div class="film-entrance-tools">
+        <a class="archive-action film-primary" href="#archive-index">Browse the rolls <span aria-hidden="true">↓</span></a>
+        <button class="archive-action" id="btn-random" type="button">Random photograph</button>
+        <button class="archive-action" id="btn-slideshow" type="button">Slideshow</button>
+      </div>
     </div>
+    <figure class="film-cover">
+      <a href="#photo-DSC07053" data-photo="DSC07053" aria-label="Examine Galata from the Water">
+        <img src="assets/thumbs/city/DSC07053.webp" srcset="assets/archive-small/city/DSC07053.webp 480w, assets/thumbs/city/DSC07053.webp 1200w" sizes="(max-width: 760px) 92vw, 52vw" alt="Galata Tower above Istanbul’s waterfront and ferries" width="1200" height="675" fetchpriority="high" decoding="async">
+      </a>
+      <figcaption><span class="archive-kicker">SY–FILM–001 / FRAME 20</span><span>Galata from the Water · A moment between matches.</span></figcaption>
+    </figure>
+  </header>
+
+  <div class="film-catalogue film-width" id="archive-index">
+    <aside class="film-index" aria-labelledby="film-index-title">
+      <div class="film-index-heading">
+        <h2 id="film-index-title">Roll index</h2>
+        <span class="archive-kicker" id="count-total"></span>
+      </div>
+      <div id="film-rolls"></div>
+      <div class="film-index-tail">
+        <a href="#workshop" class="archive-action">Workshop notebook ↓</a>
+        <span data-archive-letter="archive-index" data-label="A slip in the box" hidden></span>
+      </div>
+    </aside>
+    <section class="film-roll" aria-labelledby="film-roll-title">
+      <header id="film-roll-header"></header>
+      <div class="film-mode-bar" role="group" aria-label="Viewing mode">
+        <button type="button" data-mode="contact" aria-pressed="true">Contact Sheet</button>
+        <button type="button" data-mode="strip" aria-pressed="false">Filmstrip</button>
+        <button type="button" data-mode="exhibition" aria-pressed="false">Exhibition</button>
+      </div>
+      <div id="film-frames"></div>
+    </section>
   </div>
-  <figure class="hero-print">
-    <a href="#photo-DSC07053" aria-label="View Galata from the Water"><img src="assets/thumbs/city/DSC07053.webp" alt="Galata Tower above Istanbul’s waterfront and ferries" width="1200" height="675" fetchpriority="high" decoding="async"></a>
-    <figcaption><span>01 / Istanbul, from the water</span><span>A moment between matches.</span></figcaption>
-  </figure>
-  <span class="gallery-hero-scribble" aria-hidden="true">collect the light · keep the feeling</span>
-</header>
 
-<div class="gallery-toolbar"><div class="album-bar" id="album-bar" aria-label="Photography collections">
-  <a href="#istanbul" data-album="istanbul">Istanbul<span class="ct"></span></a>
-  <a href="#gongqing" data-album="gongqing">Gongqing<span class="ct"></span></a>
-  <a href="#westbund" data-album="westbund">West Bund<span class="ct"></span></a>
-  <a href="#moments" data-album="moments">Field Notes<span class="ct"></span></a>
-  <a href="#workshop" data-album="workshop">Workshop</a>
-</div><div class="toolbar-actions"><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Ⅱ Pause motion</button><div class="view-switch" role="group" aria-label="Gallery layout">
-  <button type="button" data-view="conveyor" aria-pressed="true">Conveyor</button>
-  <button type="button" data-view="journal" aria-pressed="false">Journal</button>
-  <button type="button" data-view="contact" aria-pressed="false">Contact sheet</button>
-</div></div></div>
-
-<section class="album" id="istanbul">
-  <div class="album-inner">
-    <div class="album-opening"><header class="album-intro">
-    <div class="section-label reveal">Collection 01 · Istanbul</div>
-    <h2 class="section-title reveal">Between Two Continents</h2>
-    <p class="album-blurb reveal">
-      Shot in the streets and on the water while representing my school at the FRC
-      regionals in Istanbul — domes and minarets in winter light, gulls trailing the
-      Bosphorus ferries, and the small quiet corners in between.
-    </p>
-    </header><div class="album-feature" id="feature-istanbul"></div></div>
-    <div class="wall" id="wall-istanbul"></div>
-  </div>
-</section>
-
-<section class="album" id="gongqing">
-  <div class="album-inner">
-    <div class="album-opening"><header class="album-intro">
-    <div class="section-label reveal">Collection 02 · Shanghai</div>
-    <h2 class="section-title reveal">4:30 PM, Gongqing Forest Park</h2>
-    <p class="album-blurb reveal">
-      One afternoon in Shanghai's Gongqing Forest Park, when the light starts leaning
-      sideways — maple canopies, a toy-like forest train, and gardens holding on to
-      every color they have.
-    </p>
-    </header><div class="album-feature" id="feature-gongqing"></div></div>
-    <div class="wall" id="wall-gongqing"></div>
-  </div>
-</section>
-
-<section class="album" id="westbund">
-  <div class="album-inner">
-    <div class="album-opening"><header class="album-intro">
-    <div class="section-label reveal">Collection 03 · Shanghai</div>
-    <h2 class="section-title reveal">Blue Hour on the West Bund</h2>
-    <p class="album-blurb reveal">
-      The Huangpu riverfront after the sun has gone but before the sky gives up —
-      old industrial gantries, half-built towers, and a river that collects
-      every light the city spills.
-    </p>
-    </header><div class="album-feature" id="feature-westbund"></div></div>
-    <div class="wall" id="wall-westbund"></div>
-  </div>
-</section>
-
-<section class="album" id="moments">
-  <div class="album-inner">
-    <div class="album-opening"><header class="album-intro">
-    <div class="section-label reveal">Collection 04 · Single Frames</div>
-    <h2 class="section-title reveal">Field Notes</h2>
-    <p class="album-blurb reveal">
-      Not every photograph belongs to a trip. Doves on stone ledges, an egret
-      working the shallows, a train sliding out of the hills — frames collected
-      one at a time, wherever they happened.
-    </p>
-    </header><div class="album-feature" id="feature-moments"></div></div>
-    <div class="wall" id="wall-moments"></div>
-  </div>
-</section>
-
-<section class="album" id="workshop">
-  <div class="album-inner workshop-inner">
-    <div class="section-label reveal">Teaching · photography workshop</div>
-    <h2 class="section-title reveal">“Something About Photography”</h2>
-    <p class="album-blurb reveal">
+<section class="film-workshop" id="workshop">
+  <div >
+    <div class="section-label">Teaching · photography workshop</div>
+    <h2 class="section-title">“Something About Photography”</h2>
+    <p class="album-blurb">
       Photography is also something I teach. I designed and ran a photography workshop
       for my school's robotics club — 25 slides on the exposure triangle, reading the
       direction of light, composition and story, and how to shoot atmosphere in
       low-light and night scenes, illustrated with my own photographs.
     </p>
-    <a class="hero-btn" href="assets/photography-workshop.pdf" target="_blank" rel="noopener">Open my workshop notebook (PDF) ↗
+    <a class="archive-action" href="assets/photography-workshop.pdf" target="_blank" rel="noopener">Open my workshop notebook (PDF) ↗
     </a>
   </div>
 </section>
 
-<div class="back-strip">
-  <a href="index.html">← Back to my little corner</a>
-</div>
+  <div class="film-return film-width">
+    <a href="index.html#wendys-desk" class="archive-action">← Back to Wendy’s Desk</a>
+    <button type="button" class="archive-action" data-letter-book>Things You’ve Found</button>
+    <button type="button" class="archive-action" data-souvenir-drawer>Things You’ve Collected</button>
+  </div>
+</main>
 
 <footer>
   Shiyi Yang (Wendy) &nbsp;·&nbsp; All photographs by me
   &nbsp;·&nbsp; <a href="https://github.com/yangsy57272" target="_blank" rel="noopener">GitHub</a>
+  <span data-archive-letter="footer" hidden></span>
 </footer>
+<details class="film-soundtrack">
+  <summary>Soundtrack</summary>
+  <aside class="gallery-music" data-music-player aria-label="Gallery soundtrack"></aside>
+</details>
 
-<aside class="gallery-music" data-music-player aria-label="Gallery soundtrack"></aside>
-
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <div id="lb-progress"></div><div class="lightbox-music" data-music-player data-compact aria-label="Photo viewer soundtrack"></div>
-  <div class="lb-tools">
-    <button class="lb-tool" id="lb-play" type="button">▶ Play</button>
-    <button class="lb-tool" id="lb-hd" type="button">↗ Full resolution</button>
-    <button class="lb-tool" id="lb-share" type="button">🔗 Copy link</button>
+<dialog id="lightbox" class="archive-dialog film-lightbox" aria-label="Examine a photograph">
+  <div class="film-viewer">
+    <div id="lb-progress" aria-hidden="true"></div>
+    <header class="film-lightbox-tools">
+      <button class="archive-action" id="lb-play" type="button" aria-pressed="false">Play slideshow</button>
+      <button class="archive-action" id="lb-zoom" type="button" aria-pressed="false">Zoom in</button>
+      <a class="archive-action" id="lb-hd" target="_blank" rel="noopener">Original ↗</a>
+      <button class="archive-action" id="lb-share" type="button">Copy link</button>
+      <button id="lb-close" class="archive-close" type="button" aria-label="Close photo viewer" autofocus>×</button>
+    </header>
+    <div class="film-lightbox-stage">
+      <button class="archive-action film-photo-arrow" id="lb-prev" type="button" aria-label="Previous photograph">←</button>
+      <div id="lb-image-well"></div>
+      <button class="archive-action film-photo-arrow" id="lb-next" type="button" aria-label="Next photograph">→</button>
+    </div>
+    <div class="film-lightbox-meta">
+      <div id="lb-caption" aria-live="polite"></div>
+      <div id="lb-letter"></div>
+      <div class="lightbox-music" data-music-player data-compact aria-label="Photo viewer soundtrack"></div>
+    </div>
   </div>
-  <button class="lb-btn" id="lb-close" aria-label="Close">✕</button>
-  <div id="lb-spinner"></div>
-  <button id="lb-retry" type="button" hidden>↻ Retry photo</button>
-  <button class="lb-btn" id="lb-prev" aria-label="Previous">‹</button>
-  <img id="lb-img" src="" alt="">
-  <div id="lb-caption" aria-live="polite"><div class="t"></div><div class="d"></div><div class="n"></div></div>
-  <div id="lb-strip"></div>
-  <button class="lb-btn" id="lb-next" aria-label="Next">›</button>
-</div>
-
-<script>
-(() => {
-  'use strict';
-
-  const PHOTOS = [
-    // ── Istanbul ──
-    { a:'istanbul', f:'city/DSC05460.jpg', t:'Dusk Lattice', d:'Bare branches etch themselves against a violet winter dusk.' },
-    { a:'istanbul', f:'city/DSC05610.jpg', t:'Passerby in Silver', d:'A stranger crosses a street the low sun has turned to foil.' },
-    { a:'istanbul', f:'city/DSC05612.jpg', t:'Crossing the Golden Horn', d:'Ferries and gulls share the strait below the bridge, in black and white.' },
-    { a:'istanbul', f:'city/DSC05679.jpg', t:'Light Through Stained Glass', d:'Arched windows and calligraphy medallions inside one of Istanbul’s great mosques.' },
-    { a:'istanbul', f:'city/DSC05690.jpg', t:'A Ceiling of Lanterns', d:'Chandeliers hover like constellations beneath the painted domes.' },
-    { a:'istanbul', f:'city/DSC05704.jpg', t:'The Quiet Hall', d:'An empty prayer hall, its crimson carpet blooming under a ring of lamps.' },
-    { a:'istanbul', f:'city/DSC05715.jpg', t:'Rooftops of Two Eras', d:'Ottoman domes up front; a modern skyline rising across the Golden Horn.' },
-    { a:'istanbul', f:'city/DSC05718.jpg', t:'Bosphorus Layers', d:'Minarets, ferries and a distant bridge stack the strait in grey-blue.' },
-    { a:'istanbul', f:'city/DSC05747.jpg', t:'Flag Over the Wall', d:'The crescent and star lifts above a weathered courtyard wall.' },
-    { a:'istanbul', f:'city/DSC05785.jpg', t:'Stone and Sky', d:'A dome and its minaret hold their ground beneath rolling clouds.' },
-    { a:'istanbul', f:'city/DSC05811.jpg', t:'Circling the Spire', d:'Gulls orbit a minaret’s tip in a white winter sky.' },
-    { a:'istanbul', f:'city/DSC05815.jpg', t:'The Wooden Balcony', d:'An ornate Ottoman oriel clings to a stone façade beside winter branches.' },
-    { a:'istanbul', f:'city/DSC05835.jpg', t:'Rainy Corner', d:'Traffic lights, a taxi and a lighthouse share an ordinary wet afternoon.' },
-    { a:'istanbul', f:'city/DSC05837.jpg', t:'The Old Jetty', d:'A rusting pier steps out into a silver sea dotted with gulls.' },
-    { a:'istanbul', f:'city/DSC05866.jpg', t:'Hagia Sophia', d:'Fifteen centuries of domes stacked against a moving sky.' },
-    { a:'istanbul', f:'city/DSC05870.jpg', t:'Gilded Finials', d:'Gold crescents catch what little light the winter sky allows.' },
-    { a:'istanbul', f:'city/DSC05888.jpg', t:'The Hammam Dome', d:'A pine bough leans over the stone dome of an old bathhouse.' },
-    { a:'istanbul', f:'city/DSC05895.jpg', t:'Minaret, Interrupted', d:'A spire seen the way the city actually shows it — through branches.' },
-    { a:'istanbul', f:'city/DSC05917.jpg', t:'The Hooded Crow', d:'A crow keeps watch from bare branches against a pewter sky.' },
-    { a:'istanbul', f:'city/DSC07053.jpg', t:'Galata from the Water', d:'The tower presides over a hillside of houses and a rank of ferries.' },
-    { a:'istanbul', f:'city/DSC07106.jpg', t:'Sun on the Sea', d:'Nothing but light, scattered across the Bosphorus.' },
-    { a:'istanbul', f:'city/DSC07127.jpg', t:'Low Glide', d:'A gull skims the glitter, wings spread wide.' },
-    { a:'istanbul', f:'city/DSC07152.jpg', t:'In the Wake', d:'Gulls tumble through the churned turquoise behind the ferry.' },
-    { a:'istanbul', f:'city/DSC07156.jpg', t:'Solo Flight', d:'One gull, one tanker, and a sea of haze.' },
-    { a:'istanbul', f:'city/DSC07158.jpg', t:'The Escort', d:'A squadron of gulls keeps pace with the boat out of the harbor.' },
-    { a:'istanbul', f:'city/DSC07163.jpg', t:'Divers', d:'Three gulls drop into the foam for whatever the propeller stirred up.' },
-    { a:'istanbul', f:'city/DSC07223.jpg', t:'The Orange Ship', d:'A rescue vessel rests, improbably bright, against the Bosphorus hills.' },
-    { a:'istanbul', f:'city/DSC07229.jpg', t:'The Little Beacon', d:'A striped channel light stands its post before the waterfront houses.' },
-    { a:'istanbul', f:'city/DSC07346.jpg', t:'Ferry to the Other Side', d:'A commuter boat crosses toward a skyline dissolving in haze.' },
-    { a:'istanbul', f:'city/DSC07414.jpg', t:'Through the Grille', d:'A rusted window grate frames a fragment of Ottoman stone.' },
-    // ── Gongqing Forest Park ──
-    { a:'gongqing', f:'gongqing/DSC07961.jpg', t:'Column and Canopy', d:'Straight trunks hold up a ceiling of layered green.' },
-    { a:'gongqing', f:'gongqing/DSC07978.jpg', t:'Undergrowth', d:'Broad leaves crowd the forest floor between dark trunks.' },
-    { a:'gongqing', f:'gongqing/DSC07980.jpg', t:'Streamside', d:'Serrated leaves lean over a thread of water in the shade.' },
-    { a:'gongqing', f:'gongqing/DSC07993.jpg', t:'Maple Veil', d:'A young maple spreads translucent green in the understory light.' },
-    { a:'gongqing', f:'gongqing/DSC07994.jpg', t:'Backlit', d:'Late sun turns each maple leaf into its own small lamp.' },
-    { a:'gongqing', f:'gongqing/DSC07995.jpg', t:'The Draped Branch', d:'Maple foliage cascades against a soft white sky.' },
-    { a:'gongqing', f:'gongqing/DSC07996.jpg', t:'Looking Up', d:'Star-shaped leaves tile the sky from beneath the canopy.' },
-    { a:'gongqing', f:'gongqing/DSC07997.jpg', t:'Sapling and Waterfall', d:'A new maple stands sharp before a stream blurred to silk.' },
-    { a:'gongqing', f:'gongqing/DSC08019.jpg', t:'The Forest Train', d:'The little red sightseeing train rattles between the trees.' },
-    { a:'gongqing', f:'gongqing/DSC08032.jpg', t:'Arrival', d:'Head-on with the park’s green locomotive on its woodland track.' },
-    { a:'gongqing', f:'gongqing/DSC08041.jpg', t:'Ivy Climb', d:'A vine writes its way up a metasequoia, leaf by leaf.' },
-    { a:'gongqing', f:'gongqing/DSC08067.jpg', t:'Pink Company', d:'Dianthus gathers in loose crowds along the flowerbed.' },
-    { a:'gongqing', f:'gongqing/DSC08070.jpg', t:'The Blue Bridge', d:'A Monet-style footbridge arcs over a pond banked with blossoms.' },
-    { a:'gongqing', f:'gongqing/DSC08085.jpg', t:'Volunteers', d:'Daisies and buttercups colonize a fallen log in the half-dark.' },
-    { a:'gongqing', f:'gongqing/DSC08087.jpg', t:'The Border in Bloom', d:'Salvia, dianthus and stone negotiate a corner of the garden.' },
-    { a:'gongqing', f:'gongqing/DSC08090.jpg', t:'The Mosaic Hut', d:'A patchwork-tiled pavilion hides behind the azaleas.' },
-    { a:'gongqing', f:'gongqing/DSC08091.jpg', t:'Rustic Gate', d:'A timber arch frames the garden like a picture within a picture.' },
-    { a:'gongqing', f:'gongqing/DSC08094.jpg', t:'Wooden Flowers', d:'Painted flower sculptures bloom permanently among the real ones.' },
-    { a:'gongqing', f:'gongqing/DSC08102.jpg', t:'Poppy Afternoon', d:'Poppies scatter red and gold through a meadow of blue.' },
-    { a:'gongqing', f:'gongqing/DSC08104.jpg', t:'The Green Vault', d:'An avenue where the branches close into a nave.' },
-    { a:'gongqing', f:'gongqing/DSC08115.jpg', t:'Interlace', d:'Branches weave a ceiling that lets only pieces of sky through.' },
-    // ── West Bund ──
-    { a:'westbund', f:'westbund/DSC08513.jpg', t:'Under the Gantry', d:'Floodlit columns carry an old coal conveyor over the evening crowd.' },
-    { a:'westbund', f:'westbund/DSC08516.jpg', t:'Steel Lattice', d:'The bones of the industrial riverfront, lit from within.' },
-    { a:'westbund', f:'westbund/DSC08524.jpg', t:'The Arch and the Barge', d:'A bridge draws one line across the night; a barge draws another.' },
-    { a:'westbund', f:'westbund/DSC08538.jpg', t:'Tower Over Verbena', d:'A lit high-rise floats above a field of purple blooms gone dark.' },
-    { a:'westbund', f:'westbund/DSC08541.jpg', t:'Two Grids', d:'Twin towers switch on, window by window, above the curved roof below.' },
-    { a:'westbund', f:'westbund/DSC08545.jpg', t:'The Glass Dome', d:'A glowing dome leans against a wall of windows at blue hour.' },
-    { a:'westbund', f:'westbund/DSC08553.jpg', t:'Promenade Lights', d:'The walkway lamps come on while the cranes keep working the skyline.' },
-    { a:'westbund', f:'westbund/DSC08555.jpg', t:'The River Collects', d:'Every lamp on the promenade files its reflection with the Huangpu.' },
-    { a:'westbund', f:'westbund/DSC08557.jpg', t:'Skyline in Progress', d:'Tower cranes and unfinished floors, silhouetted against the last light.' },
-    { a:'westbund', f:'westbund/DSC08558.jpg', t:'Black Water', d:'Nothing but the river, keeping a little of the light for itself.' },
-    { a:'westbund', f:'westbund/DSC08561.jpg', t:'Night Berth', d:'A ship rests at the floodlit pier edge, engines quiet.' },
-    // ── Field notes ──
-    { a:'moments', f:'moments/DSC00052.jpg', t:'Through the Fence', d:'A spotted dove holds its ledge, indifferent to the iron between us.' },
-    { a:'moments', f:'moments/DSC00059.jpg', t:'Portrait of a Dove', d:'Close enough to count the pearls on its collar.' },
-    { a:'moments', f:'moments/DSC04414.jpg', t:'At the Column’s Foot', d:'A dove settles into the warm corner where stone meets stone.' },
-    { a:'moments', f:'moments/DSC07677.jpg', t:'Bulbul in the Magnolia', d:'A light-vented bulbul surveys its territory of green.' },
-    { a:'moments', f:'moments/DSC07709.jpg', t:'Full Tilt', d:'A friend, a lawn, and no reason at all to walk.' },
-    { a:'moments', f:'moments/DSC07746.jpg', t:'The Egret’s Shift', d:'An egret works the shallows while the paddle boats wait for weekend.' },
-    { a:'moments', f:'moments/DSC07749.jpg', t:'White Over Brown Water', d:'The same egret, leaving — all wing and intention.' },
-    { a:'moments', f:'moments/DSC09166.jpg', t:'Out of the Hills', d:'A metro train leans into the curve with mountains for a backdrop.' },
-    { a:'moments', f:'moments/DSC09274.jpg', t:'Harbor Front', d:'Speedboats, yachts and a skyline stacked against a hard blue sky.' },
-    { a:'moments', f:'moments/DSC09547.jpg', t:'The Pylon', d:'Power lines fan across a storm sky, in black and white.' },
-  ];
-
-  document.getElementById('count-total').textContent = PHOTOS.length;
-
-  /* ── Build the walls ── */
-  const walls = {
-    istanbul: document.getElementById('wall-istanbul'),
-    gongqing: document.getElementById('wall-gongqing'),
-    westbund: document.getElementById('wall-westbund'),
-    moments: document.getElementById('wall-moments'),
-  };
-  const ALBUM_LABELS = {
-    istanbul: 'ISTANBUL',
-    gongqing: 'GONGQING FOREST PARK',
-    westbund: 'WEST BUND · SHANGHAI',
-    moments: 'FIELD NOTES',
-  };
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const idOf = p => p.f.split('/').pop().replace('.jpg', '');
-  const thumbOf = file => 'assets/thumbs/' + file.replace(/\.jpe?g$/i, '.webp');
-
-  const FEATURED = { istanbul: 'city/DSC05866.jpg', gongqing: 'gongqing/DSC08102.jpg', westbund: 'westbund/DSC08555.jpg', moments: 'moments/DSC07749.jpg' };
-  const albumPositions = {};
-  PHOTOS.forEach((p, i) => {
-    const fig = document.createElement('figure');
-    const featured = FEATURED[p.a] === p.f;
-    const number = albumPositions[p.a] = (albumPositions[p.a] || 0) + 1;
-    fig.className = 'photo-frame' + (featured ? ' featured' : '');
-    fig.dataset.photoIndex = i;
-    fig.tabIndex = 0;
-    fig.setAttribute('role', 'button');
-    fig.setAttribute('aria-label', 'Open photo: ' + p.t);
-    fig.innerHTML =
-      '<div class="mat">' +
-        '<img src="' + thumbOf(p.f) + '" data-full="assets/photos/' + p.f + '" alt="' + p.t + '" loading="lazy" decoding="async" fetchpriority="low">' +
-        '<figcaption>' +
-          '<div class="p-title"><span class="p-number">' + String(number).padStart(2, '0') + '</span>' + p.t + '<span class="photo-expand" aria-hidden="true">↗</span></div>' +
-          '<div class="p-desc">' + p.d + '</div>' +
-        '</figcaption>' +
-      '</div>';
-    const img = fig.querySelector('img');
-    img.addEventListener('error', () => {
-      if (img.dataset.full) {
-        img.src = img.dataset.full;
-        delete img.dataset.full;
-        return;
-      }
-      const ph = document.createElement('div');
-      ph.className = 'img-err';
-      ph.textContent = 'This photo could not load — tap to try again';
-      img.replaceWith(ph);
-    }, { once: true });
-    fig.addEventListener('click', () => openLightbox(i));
-    fig.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); } });
-    (featured ? document.getElementById('feature-' + p.a) : walls[p.a]).appendChild(fig);
-  });
-
-  /* A slow, continuous belt for each collection. Copies close the loop without
-     adding duplicate photos to keyboard or screen-reader navigation. */
-  const conveyorWalls = Object.values(walls);
-  conveyorWalls.forEach(wall => {
-    const note = document.createElement('div');
-    note.className = 'conveyor-note';
-    note.innerHTML = '<span>Photographs in motion</span><span>Hover to pause · swipe to browse</span>';
-    wall.before(note);
-    [...wall.children].forEach(original => {
-      const copy = original.cloneNode(true);
-      copy.classList.add('conveyor-copy');
-      copy.tabIndex = -1;
-      copy.setAttribute('aria-hidden', 'true');
-      copy.addEventListener('click', () => openLightbox(Number(original.dataset.photoIndex)));
-      const img = copy.querySelector('img');
-      img.addEventListener('error', () => {
-        if (img.dataset.full) {
-          img.src = img.dataset.full;
-          delete img.dataset.full;
-        }
-      }, { once: true });
-      wall.append(copy);
-    });
-  });
-
-  /* ── Album bar: counts + scrollspy ── */
-  const bar = document.getElementById('album-bar');
-  bar.querySelectorAll('a[data-album]').forEach(a => {
-    const ct = a.querySelector('.ct');
-    if (ct) ct.textContent = PHOTOS.filter(p => p.a === a.dataset.album).length;
-  });
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      bar.querySelectorAll('a').forEach(a => {
-        const on = a.dataset.album === e.target.id;
-        a.classList.toggle('active', on);
-        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-      });
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('section.album').forEach(s => spy.observe(s));
-
-  /* Let visitors choose a browsing pace without changing the photo order. */
-  const motionToggle = document.getElementById('motion-toggle');
-  let motionPaused = reduceMotion;
-  if (reduceMotion) document.body.dataset.galleryView = 'journal';
-  function updateMotionControl() {
-    motionToggle.setAttribute('aria-pressed', String(motionPaused));
-    motionToggle.textContent = motionPaused ? '▶ Resume motion' : 'Ⅱ Pause motion';
-  }
-  updateMotionControl();
-  motionToggle.addEventListener('click', () => { motionPaused = !motionPaused; updateMotionControl(); });
-  document.querySelectorAll('[data-view]').forEach(button => {
-    button.setAttribute('aria-pressed', String(button.dataset.view === document.body.dataset.galleryView));
-  });
-  document.querySelectorAll('[data-view]').forEach(button => {
-    button.addEventListener('click', () => {
-      document.body.dataset.galleryView = button.dataset.view;
-      document.querySelectorAll('[data-view]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-    });
-  });
-
-  const visibleConveyors = new Set();
-  const conveyorObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) visibleConveyors.add(entry.target);
-      else visibleConveyors.delete(entry.target);
-    });
-  }, { rootMargin: '160px 0px' });
-  conveyorWalls.forEach(wall => conveyorObserver.observe(wall));
-  let pauseUntil = 0;
-  conveyorWalls.forEach(wall => {
-    wall.addEventListener('pointerdown', () => { pauseUntil = performance.now() + 4500; }, { passive: true });
-    wall.addEventListener('wheel', () => { pauseUntil = performance.now() + 2500; }, { passive: true });
-  });
-  const hoverCanPause = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  let lastMotionFrame = 0;
-  function moveConveyors(now) {
-    const delta = lastMotionFrame ? Math.min(now - lastMotionFrame, 64) : 0;
-    lastMotionFrame = now;
-    if (document.body.dataset.galleryView === 'conveyor' && !motionPaused && !document.hidden &&
-        !document.getElementById('lightbox').classList.contains('open') && now > pauseUntil) {
-      visibleConveyors.forEach(wall => {
-        if ((hoverCanPause && wall.matches(':hover')) || wall.contains(document.activeElement)) return;
-        const first = wall.querySelector('.photo-frame:not(.conveyor-copy)');
-        const copy = wall.querySelector('.conveyor-copy');
-        if (!first || !copy) return;
-        const lap = copy.offsetLeft - first.offsetLeft;
-        if (lap <= 0) return;
-        const next = wall.scrollLeft + delta * (innerWidth < 760 ? 0.036 : 0.048);
-        wall.scrollLeft = next >= lap ? next - lap : next;
-      });
-    }
-    requestAnimationFrame(moveConveyors);
-  }
-  requestAnimationFrame(moveConveyors);
-
-  /* ── Scroll reveal ── */
-  const revealEls = document.querySelectorAll('.reveal');
-  revealEls.forEach((el, i) => el.style.setProperty('--reveal-delay', ((i % 6) * 0.06) + 's'));
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
-  revealEls.forEach(el => obs.observe(el));
-
-  /* ── Lightbox ── */
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lb-img');
-  const lbT = document.querySelector('#lb-caption .t');
-  const lbD = document.querySelector('#lb-caption .d');
-  const lbN = document.querySelector('#lb-caption .n');
-  const lbSpin = document.getElementById('lb-spinner');
-  const lbRetry = document.getElementById('lb-retry');
-  const lbStrip = document.getElementById('lb-strip');
-  const lbPlay = document.getElementById('lb-play');
-  const lbHd = document.getElementById('lb-hd');
-  const lbProg = document.getElementById('lb-progress');
-  const SLIDE_MS = 4500;
-  let cur = 0, playing = false, playT = null, lastFocus = null;
-
-  function openLightbox(i) {
-    lastFocus = document.activeElement;
-    show(i);
-    lb.classList.add('open');
-    document.querySelectorAll('body > :not(#lightbox):not(script)').forEach(el => { el.inert = true; });
-    document.body.style.overflow = 'hidden';
-    document.getElementById('lb-close').focus({ preventScroll: true });
-  }
-  function closeLightbox() {
-    stopPlay();
-    lb.classList.remove('open');
-    document.querySelectorAll('body > [inert]').forEach(el => { el.inert = false; });
-    document.body.style.overflow = '';
-    history.replaceState(null, '', location.pathname + location.search);
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-  }
-  function show(i, retry = false) {
-    cur = (i + PHOTOS.length) % PHOTOS.length;
-    const p = PHOTOS[cur];
-    lbImg.classList.add('loading');
-    lbSpin.classList.add('show');
-    lbRetry.hidden = true;
-    const fullSource = 'assets/photos/' + p.f;
-    lbHd.disabled = false;
-    lbHd.textContent = '↗ Full resolution';
-    lbImg.onload = () => {
-      lbImg.classList.remove('loading');
-      lbSpin.classList.remove('show');
-      if (lbImg.dataset.quality === 'full') lbHd.textContent = '✓ Full resolution';
-    };
-    lbImg.onerror = () => {
-      if (lbImg.dataset.quality === 'preview') {
-        lbImg.dataset.quality = 'full';
-        lbHd.disabled = true;
-        lbHd.textContent = 'Loading original…';
-        lbImg.src = fullSource;
-        return;
-      }
-      lbSpin.classList.remove('show');
-      lbD.textContent = 'This photo could not load. Try again or move to another photo.';
-      lbRetry.hidden = false;
-      stopPlay();
-    };
-    lbImg.dataset.quality = 'preview';
-    lbImg.dataset.full = fullSource;
-    lbImg.src = thumbOf(p.f) + (retry ? '?retry=' + Date.now() : '');
-    lbImg.alt = p.t;
-    lbT.textContent = p.t;
-    lbD.textContent = p.d;
-    lbN.textContent = (cur + 1) + ' / ' + PHOTOS.length + ' · ' + ALBUM_LABELS[p.a];
-    history.replaceState(null, '', '#photo-' + idOf(p));
-    // preload neighbours so next/prev feels instant
-    [1, -1].forEach(k => { new Image().src = thumbOf(PHOTOS[(cur + k + PHOTOS.length) % PHOTOS.length].f); });
-    renderStrip();
-    if (playing) restartProgress();
-  }
-  function renderStrip() {
-    lbStrip.innerHTML = '';
-    const span = window.innerWidth < 700 ? 3 : 4;
-    for (let k = -span; k <= span; k++) {
-      const j = (cur + k + PHOTOS.length) % PHOTOS.length;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = k === 0 ? 'cur' : '';
-      b.setAttribute('aria-label', PHOTOS[j].t);
-      b.innerHTML = '<img src="' + thumbOf(PHOTOS[j].f) + '" alt="" loading="lazy" decoding="async">';
-      b.addEventListener('click', e => { e.stopPropagation(); show(j); });
-      lbStrip.appendChild(b);
-    }
-  }
-
-  /* slideshow */
-  function restartProgress() {
-    clearTimeout(playT);
-    lbProg.style.transition = 'none';
-    lbProg.style.width = '0';
-    void lbProg.offsetWidth;
-    lbProg.style.transition = 'width ' + SLIDE_MS + 'ms linear';
-    lbProg.style.width = '100%';
-    playT = setTimeout(() => show(cur + 1), SLIDE_MS);
-  }
-  function startPlay() { playing = true; lbPlay.textContent = '❚❚ Pause'; lbPlay.classList.add('on'); restartProgress(); }
-  function stopPlay() {
-    playing = false; clearTimeout(playT);
-    lbPlay.textContent = '▶ Play'; lbPlay.classList.remove('on');
-    lbProg.style.transition = 'none'; lbProg.style.width = '0';
-  }
-  lbPlay.addEventListener('click', e => { e.stopPropagation(); playing ? stopPlay() : startPlay(); });
-  lbHd.addEventListener('click', e => {
-    e.stopPropagation();
-    if (lbImg.dataset.quality === 'full') return;
-    const fullSource = lbImg.dataset.full;
-    const loader = new Image();
-    lbHd.disabled = true;
-    lbHd.textContent = 'Loading original…';
-    loader.onload = () => {
-      if (lbImg.dataset.full !== fullSource) return;
-      lbImg.dataset.quality = 'full';
-      lbImg.src = fullSource;
-    };
-    loader.onerror = () => {
-      if (lbImg.dataset.full !== fullSource) return;
-      lbHd.disabled = false;
-      lbHd.textContent = '↻ Try full resolution';
-    };
-    loader.src = fullSource;
-  });
-  lbRetry.addEventListener('click', e => { e.stopPropagation(); show(cur, true); });
-
-  document.getElementById('lb-share').addEventListener('click', e => {
-    e.stopPropagation();
-    const btn = e.currentTarget;
-    const done = () => { btn.textContent = '✓ Copied'; setTimeout(() => { btn.textContent = '🔗 Copy link'; }, 1500); };
-    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, () => prompt('Copy this link:', location.href));
-    else prompt('Copy this link:', location.href);
-  });
-
-  document.getElementById('lb-close').addEventListener('click', closeLightbox);
-  document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
-  document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
-  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-  document.addEventListener('keydown', e => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Tab') {
-      const buttons = [...lb.querySelectorAll('button, select, input')].filter(button => !button.hidden && button.getClientRects().length);
-      const first = buttons[0], last = buttons[buttons.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-    if (e.key !== 'Escape' && e.key !== 'Tab' && e.target.closest('input, select, button')) return;
-    if (e.key === 'Escape') closeLightbox();
-    else if (e.key === 'ArrowLeft') show(cur - 1);
-    else if (e.key === 'ArrowRight') show(cur + 1);
-    else if (e.key === ' ') { e.preventDefault(); playing ? stopPlay() : startPlay(); }
-  });
-
-  /* swipe on touch screens */
-  let tx = null, ty = null;
-  lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-  lb.addEventListener('touchend', e => {
-    if (tx === null) return;
-    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
-    else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeLightbox();
-    tx = ty = null;
-  });
-
-  /* hero buttons */
-  const randomIdx = () => Math.floor(Math.random() * PHOTOS.length);
-  document.getElementById('btn-random').addEventListener('click', () => openLightbox(randomIdx()));
-  document.getElementById('btn-slideshow').addEventListener('click', () => { openLightbox(0); startPlay(); });
-
-  /* deep links: #photo-DSC05866 opens that photo, #random opens any */
-  function fromHash() {
-    const h = location.hash;
-    if (h === '#random') return openLightbox(randomIdx());
-    const m = h.match(/^#photo-(.+)$/);
-    if (m) {
-      const i = PHOTOS.findIndex(p => idOf(p) === m[1]);
-      if (i >= 0) openLightbox(i);
-    }
-  }
-  fromHash();
-  window.addEventListener('hashchange', fromHash);
-
-  /* ── Nav bits ── */
-  const menu = document.getElementById('nav-menu');
-  document.getElementById('menu-toggle').addEventListener('click', event => {
-    const open = menu.classList.toggle('open');
-    event.currentTarget.setAttribute('aria-expanded', String(open));
-  });
-  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    menu.classList.remove('open');
-    document.getElementById('menu-toggle').setAttribute('aria-expanded', 'false');
-  }));
-  const progressBar = document.getElementById('progress-bar');
-  window.addEventListener('scroll', () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-  }, { passive: true });
-})();
-</script>
+</dialog>
 </body>
 </html>
