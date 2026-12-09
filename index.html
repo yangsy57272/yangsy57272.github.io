@@ -42,39 +42,6 @@
     font-size: 16px;
   }
 
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(15, 31, 61, 0.97);
-    backdrop-filter: blur(8px);
-    padding: 0 2rem;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 60px;
-    border-bottom: 1px solid rgba(200,168,75,0.25);
-  }
-  nav:focus-within { transform: translateY(0) !important; }
-  nav .logo {
-    font-family: 'Georgia', serif;
-    font-size: 1.1rem;
-    font-weight: normal;
-    color: var(--gold-light);
-    letter-spacing: 0.05em;
-  }
-  nav ul {
-    display: flex; gap: 1.6rem; list-style: none; align-items: center;
-  }
-  nav a {
-    color: rgba(255,255,255,0.75);
-    text-decoration: none;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  nav a:hover { color: var(--gold-light); }
-
   /* ── HERO ── */
   #hero {
     background: var(--navy);
@@ -553,19 +520,6 @@
   }
   .achievement-section.filtered-out { display: none; }
 
-  /* ── NAV ACTIVE STATE & MOBILE MENU ── */
-  nav a.active { color: var(--gold-light); }
-  nav .github-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    border: 1px solid rgba(200,168,75,0.45); border-radius: 999px;
-    padding: 4px 13px; color: var(--gold-light) !important;
-  }
-  nav .github-link:hover { background: rgba(200,168,75,0.12); }
-  #menu-toggle {
-    display: none; background: none; border: none; cursor: pointer;
-    color: var(--gold-light); font-size: 1.5rem; line-height: 1;
-  }
-
   /* ── BACK TO TOP ── */
   #back-to-top {
     position: fixed; right: 22px; bottom: 22px; z-index: 150;
@@ -640,20 +594,6 @@
   .quote-attr small { color: rgba(255,255,255,0.4); display: block; letter-spacing: 0.05em; text-transform: none; margin-top: 2px; }
 
   /* ── UTILITIES ── */
-  @media (max-width: 1100px) {
-    #menu-toggle { display: block; }
-    nav ul {
-      display: none;
-      position: absolute; top: 60px; left: 0; right: 0;
-      background: rgba(15,31,61,0.98);
-      flex-direction: column; gap: 0;
-      border-bottom: 1px solid rgba(200,168,75,0.25);
-      padding: 0.5rem 0;
-    }
-    nav ul.open { display: flex; }
-    nav ul li a { display: block; padding: 0.8rem 2rem; }
-    nav .github-link { border: none; padding: 0.8rem 2rem; }
-  }
   @media (max-width: 700px) {
     .about-grid { grid-template-columns: 1fr; }
     .hero-stats { gap: 1.5rem; }
@@ -721,15 +661,6 @@
   }
 
   /* ── NAV PALETTE BUTTON ── */
-  .kbd-btn {
-    font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 0.7rem;
-    background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.7);
-    border: 1px solid rgba(255,255,255,0.18); border-radius: 6px;
-    padding: 4px 9px; cursor: pointer; letter-spacing: 0.05em;
-    transition: all 0.2s;
-  }
-  .kbd-btn:hover { color: var(--gold-light); border-color: var(--gold); }
-
   /* ── COMMAND PALETTE ── */
   #palette {
     position: fixed; inset: 0; z-index: 400;
@@ -994,38 +925,75 @@
 <link rel="stylesheet" href="atelier.css?v=2">
 <link rel="stylesheet" href="archive/shared.css">
 <link rel="stylesheet" href="archive/desk.css">
+<link rel="stylesheet" href="contents.css">
 <script src="music.js" defer></script>
 <script src="interactions.js" defer></script>
 <script src="evidence.js" defer></script>
 <script src="chapters.js?v=11" defer></script>
 <script src="atelier.js?v=1" defer></script>
 <script type="module" src="archive/desk.js"></script>
+<script type="module" src="contents.js"></script>
 </head>
 <body>
 
-<div id="progress-bar"></div>
+<div id="progress-bar" aria-hidden="true"></div>
+<a class="contents-skip" href="#main-content">Skip to content</a>
 
-<!-- NAVIGATION -->
-<nav>
-  <div class="logo">Shiyi Yang</div>
-  <button id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
-  <ul id="nav-menu">
-    <li><a href="#about">About</a></li>
-    <li><a href="#wendys-desk">Desk</a></li>
-    <li><a href="#curiosity">Little things</a></li>
-    <li><a href="#achievements">Growth</a></li>
-    <li><a href="#research">Projects</a></li>
-    <li><a href="#music">Music</a></li>
-        <li><a href="photography.html">Film Archive</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><button class="kbd-btn" id="palette-open" type="button" aria-label="Open quick search">⌘K · Search</button></li>
-    <li><a class="github-link" href="https://github.com/yangsy57272" target="_blank" rel="noopener">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      GitHub
-    </a></li>
-  </ul>
-</nav>
+<header class="home-header">
+  <a class="home-name" href="#hero">Shiyi Yang <span> / Wendy</span></a>
+  <div class="home-tools">
+    <button class="archive-action contents-toggle" id="contents-open" type="button"
+      aria-haspopup="dialog" aria-expanded="false" aria-controls="contents-drawer" hidden>
+      <span class="contents-icon" aria-hidden="true"></span> Contents
+    </button>
+    <button class="archive-action home-search" id="palette-open" type="button" aria-keyshortcuts="Control+K Meta+K /">
+      Search <kbd id="palette-shortcut" aria-hidden="true">⌘K</kbd>
+    </button>
+  </div>
+</header>
 
+<div class="contents-layout">
+  <aside id="contents-rail" class="contents-rail">
+    <div id="site-contents" class="contents-panel" role="navigation" aria-labelledby="contents-title">
+      <h2 id="contents-title">Contents</h2>
+      <ul class="contents-links">
+        <li><a href="#hero">Home</a></li>
+      </ul>
+      <div class="contents-group">
+        <h3>Personal</h3>
+        <ul class="contents-links">
+          <li><a href="#about">About me</a></li>
+          <li><a href="#wendys-desk">Wendy’s Desk</a></li>
+          <li><a href="#curiosity">Little things</a></li>
+          <li><a href="#music">Music</a></li>
+        </ul>
+      </div>
+      <div class="contents-group">
+        <h3>Work &amp; school</h3>
+        <ul class="contents-links">
+          <li><a href="#research">Projects &amp; research</a></li>
+          <li><a href="#education">Education &amp; teacher notes</a></li>
+          <li><a href="#achievements">Growth &amp; awards</a></li>
+          <li><a href="#activities">Activities &amp; leadership</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#playground">Playground</a></li>
+        </ul>
+      </div>
+      <div class="contents-group">
+        <h3>Archive</h3>
+        <ul class="contents-links">
+          <li><a href="#chapters">Activity film</a></li>
+          <li><a href="#life-in-frames">Life in frames</a></li>
+          <li><a href="photography.html">The Film Archive <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <ul class="contents-links contents-end">
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main id="main-content" class="portfolio-main" tabindex="-1">
 <!-- HERO -->
 <section id="hero">
   <canvas id="hero-canvas"></canvas>
@@ -2132,6 +2100,13 @@
   </div>
 </section>
 
+  </main>
+</div>
+
+<dialog class="archive-dialog contents-drawer" id="contents-drawer" aria-labelledby="contents-title">
+  <button class="archive-close" id="contents-close" type="button" aria-label="Close Contents" autofocus>×</button>
+</dialog>
+
 <footer>
   Shiyi Yang (Wendy) &nbsp;·&nbsp; Shanghai Pinghe Bilingual School &nbsp;·&nbsp; IB Class of 2027
   &nbsp;·&nbsp; <a href="https://github.com/yangsy57272" target="_blank" rel="noopener" style="color: rgba(232,201,106,0.6); text-decoration: none;">GitHub</a>
@@ -2221,40 +2196,16 @@
     selectCuriosity(curiosityTabs[(index + 1) % curiosityTabs.length]);
   });
 
-  /* ── Nav: hide on scroll down, progress bar, back-to-top ── */
-  const nav = document.querySelector('nav');
-  const menu = document.getElementById('nav-menu');
+  /* ── Reading progress and back-to-top ── */
   const progressBar = document.getElementById('progress-bar');
   const backToTop = document.getElementById('back-to-top');
-  let lastY = 0;
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
-    const menuOpen = menu.classList.contains('open');
-    nav.style.transition = reduceMotion ? 'none' : 'transform 0.3s ease';
-    nav.style.transform = (y > lastY && y > 200 && !menuOpen) ? 'translateY(-100%)' : 'translateY(0)';
-    lastY = y;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
     backToTop.classList.toggle('show', y > 600);
   }, { passive: true });
-  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  /* ── Mobile menu ── */
-  document.getElementById('menu-toggle').addEventListener('click', e => { const open = menu.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); document.getElementById('menu-toggle').setAttribute('aria-expanded', 'false'); }));
-
-  /* ── Active nav link ── */
-  const sections = [...document.querySelectorAll('section[id]')];
-  const navLinks = new Map([...menu.querySelectorAll('a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
-  const activeObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      navLinks.forEach(a => a.classList.remove('active'));
-      const link = navLinks.get(e.target.id);
-      if (link) link.classList.add('active');
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  sections.forEach(s => activeObs.observe(s));
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
   /* ── Scroll reveal (staggered) ── */
   const revealSelectors = [
@@ -2748,7 +2699,7 @@
       palette.classList.contains('open') ? closePalette() : openPalette();
     } else if (e.key === 'Escape') closePalette();
   });
-  if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById('palette-open').textContent = 'Ctrl K · Search';
+  if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById('palette-shortcut').textContent = 'Ctrl K';
 
   /* ── Hero constellation canvas ── */
   const canvas = document.getElementById('hero-canvas');
