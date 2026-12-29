@@ -1,13 +1,19 @@
 # Shiyi Yang (Wendy) — Personal Website
 
-Personal portfolio of **Shiyi Yang (Wendy)** — national debate champion, AIME qualifier,
-2× FRC regional champion, and HIMCM global finalist (Top 4%). IB Class of 2027,
-Shanghai Pinghe Bilingual School.
+Personal portfolio of **Shiyi Yang (Wendy)**, an IB student in Shanghai building open-source software, exploring computational mathematics and working on robotics, writing and photography.
 
-**Live site:** https://yangsy57272.github.io/
+**Live site:** [yangsy57272.github.io](https://yangsy57272.github.io/)
+
+## Featured work
+
+- [TrueDraft](https://yangsy57272.github.io/#truedraft-project) — bilingual personal statement and supplemental essay studio, with guided writing practice, a school prompt library and optional AI coaching. [Project website](https://yangsy57272.github.io/TrueDraft/) · [Releases](https://github.com/yangsy57272/TrueDraft/releases/latest)
+- [CollegeAtlas](https://yangsy57272.github.io/#collegeatlas-project) — university research, application planning, deadline tracking and daily tasks. [Project website](https://yangsy57272.github.io/CollegeAtlas/) · [Releases](https://github.com/yangsy57272/CollegeAtlas/releases/latest)
+- [Research and papers](https://yangsy57272.github.io/#research) — combinatorial geometry, HiMCM mathematical modeling, computer vision and physical computing.
 
 ## Highlights
 
+- Featured software projects with current release information, real fictional-profile interface screenshots, direct download links and a keyboard-accessible evidence viewer.
+- Research index with direct article and paper links, a six-point no-three-in-line proof diagram and documented computational verification.
 - Interactive constellation animation in the hero (responds to your mouse; click to add stars)
 - "Follow a question" interactive story paths connecting debate, engineering, and photography
 - Quick-search command palette — press `/` or `Ctrl/⌘ K` to jump to any section, award or PDF
@@ -26,6 +32,8 @@ Shanghai Pinghe Bilingual School.
 
 ```
 index.html                        the main site (HTML + CSS + JS, no build step)
+work.css                          featured projects and research presentation
+assets/projects/                  optimized project screenshots and research figure
 photography.html                  The Film Archive (4 rolls, 72 photographs)
 archive/                          desk, film, letter, and souvenir modules
 assets/archive-small/             lightweight derivatives for small displays

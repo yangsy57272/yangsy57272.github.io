@@ -3,13 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shiyi Yang · Wendy — Notes, projects & photographs</title>
-<meta name="description" content="A few things I keep: peeling laptop stickers, unfinished ideas, and photographs from the places in between. The personal website of Shiyi Yang (Wendy).">
+<title>Shiyi Yang · Wendy — Open-source projects, research & photographs</title>
+<meta name="description" content="Wendy Yang’s personal website, featuring TrueDraft and CollegeAtlas, computational mathematics, research papers, robotics, writing and photography.">
 <meta name="theme-color" content="#1c342f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Shiyi Yang (Wendy) — Personal Website">
-<meta property="og:description" content="Stories, small things, projects, and photographs by Shiyi Yang (Wendy).">
-<meta name="twitter:card" content="summary">
+<meta property="og:title" content="Shiyi Yang (Wendy) — Projects, research & photographs">
+<meta property="og:description" content="Open-source software, mathematical research, robotics and personal work by Wendy Yang.">
+<meta property="og:url" content="https://yangsy57272.github.io/">
+<meta property="og:image" content="https://yangsy57272.github.io/assets/projects/site-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shiyi Yang (Wendy) — Projects, research & photographs">
+<meta name="twitter:description" content="Open-source software, mathematical research, robotics and personal work by Wendy Yang.">
+<meta name="twitter:image" content="https://yangsy57272.github.io/assets/projects/site-social.jpg">
+<link rel="canonical" href="https://yangsy57272.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c342f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23e4bc91' text-anchor='middle'%3ESY%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -926,6 +934,7 @@
 <link rel="stylesheet" href="archive/shared.css">
 <link rel="stylesheet" href="archive/desk.css">
 <link rel="stylesheet" href="contents.css">
+<link rel="stylesheet" href="work.css">
 <script src="music.js" defer></script>
 <script src="interactions.js" defer></script>
 <script src="evidence.js" defer></script>
@@ -971,7 +980,8 @@
       <div class="contents-group">
         <h3>Work &amp; school</h3>
         <ul class="contents-links">
-          <li><a href="#research">Projects &amp; research</a></li>
+          <li><a href="#projects">Software projects</a></li>
+          <li><a href="#research">Research &amp; papers</a></li>
           <li><a href="#education">Education &amp; teacher notes</a></li>
           <li><a href="#achievements">Growth &amp; awards</a></li>
           <li><a href="#activities">Activities &amp; leadership</a></li>
@@ -1006,7 +1016,8 @@
     <p class="hero-tagline">There are more than thirty stickers on my laptop. Some are peeling. I keep them anyway: a small red flower, a Citrus Circuits sticker, a reminder to leave the gap in a proof showing.</p>
     <p class="hero-invitation">Here are a few of the stories I carry with me.</p>
     <div class="sticker-shortcuts" aria-label="A few ways to get to know me"><a href="#curiosity" aria-label="Read the story of a small red flower"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#memory-flower"/></svg><span>Little things</span></a><a href="photography.html" aria-label="Explore my photographs"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#memory-camera"/></svg><span>My camera</span></a><a href="#playground" aria-label="Try my puzzles and playground"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#memory-graph"/></svg><span>A question</span></a><a href="#music" aria-label="Listen to my songs"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#memory-record"/></svg><span>On repeat</span></a></div><div class="personal-actions">
-      <a class="personal-primary" href="#chapters">Watch my activity film <span aria-hidden="true">↘</span></a>
+      <a class="personal-primary" href="#projects">Explore my projects <span aria-hidden="true">↘</span></a>
+      <a href="#chapters">Watch my activity film <span aria-hidden="true">↘</span></a>
       <a href="photography.html">Wander through my photographs <span aria-hidden="true">↗</span></a>
     </div>
     </div>
@@ -1042,6 +1053,268 @@
   </figure>
 </section>
 
+<!-- OPEN-SOURCE PROJECTS -->
+<section id="projects" aria-labelledby="projects-title">
+  <div class="section-inner">
+    <div class="section-label">Software projects</div>
+    <div class="work-heading">
+      <div>
+        <h2 class="section-title" id="projects-title">Tools I build for students.</h2>
+        <p class="work-intro">I started with the problem of organizing my own application process. That became two independently released, open-source desktop apps, with separate workspaces for writing and planning and free tools anyone can try in a browser.</p>
+      </div>
+      <a class="work-profile-link" href="https://github.com/yangsy57272">My GitHub profile <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="work-grid">
+      <article class="work-project work-truedraft" id="truedraft-project" aria-labelledby="truedraft-title">
+        <header class="work-project-header">
+          <img class="work-icon" src="assets/projects/truedraft-icon.webp" width="48" height="48" alt="">
+          <div>
+            <p class="work-category">Writing studio</p>
+            <h3 id="truedraft-title">TrueDraft</h3>
+          </div>
+          <a class="work-version" href="https://github.com/yangsy57272/TrueDraft/releases/tag/essays-v0.4.3">v0.4.3 <span aria-hidden="true">↗</span></a>
+        </header>
+        <p class="work-summary">A bilingual writing workspace for personal statements and supplemental essays, built around the student's own ideas. It brings school prompts, guided exercises, annotated model essays, private material and optional AI coaching together.</p>
+        <div class="work-visual" data-evidence-group="TrueDraft desktop app">
+          <button class="evidence-shot work-main-shot" type="button" data-full="assets/projects/truedraft-workspace.webp" data-caption="TrueDraft v0.4.3 writing dashboard with fictional personal statement and supplemental essay drafts, saved material counts and guided writing tools.">
+            <img src="assets/projects/truedraft-workspace.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="TrueDraft writing dashboard with fictional essay drafts, private material count and writing tools">
+            <span>Writing workspace <span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="evidence-shot work-secondary-shot" type="button" data-full="assets/projects/truedraft-schools.webp" data-caption="TrueDraft v0.4.3 school discovery, with bilingual search and prompt coverage filters.">
+            <img src="assets/projects/truedraft-schools.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="TrueDraft school discovery with prompt coverage and school search">
+            <span>School discovery and prompt-specific coaching <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+        <div class="work-release">
+          <h4>In the current release</h4>
+          <ul>
+            <li>Wider school search with prompt coverage filters and targeted guidance.</li>
+            <li>Private material counts, pagination and clearer writing navigation.</li>
+            <li>Offline practice with 17 guided exercises and 11 original annotated model essays.</li>
+          </ul>
+        </div>
+        <div class="work-actions">
+          <a class="work-primary" href="https://yangsy57272.github.io/TrueDraft/">Explore TrueDraft <span aria-hidden="true">↗</span></a>
+          <a class="work-secondary" href="https://github.com/yangsy57272/TrueDraft/releases/latest">Download</a>
+          <a class="work-secondary" href="https://github.com/yangsy57272/TrueDraft">Source code</a>
+        </div>
+        <div class="work-try">
+          <a href="https://yangsy57272.github.io/TrueDraft/writing.html">Try the writing lab</a>
+          <a href="https://yangsy57272.github.io/TrueDraft/supplements.html">Browse school prompts</a>
+        </div>
+      </article>
+
+      <article class="work-project work-collegeatlas" id="collegeatlas-project" aria-labelledby="collegeatlas-title">
+        <header class="work-project-header">
+          <img class="work-icon" src="assets/projects/collegeatlas-icon.webp" width="48" height="48" alt="">
+          <div>
+            <p class="work-category">Application planner</p>
+            <h3 id="collegeatlas-title">CollegeAtlas</h3>
+          </div>
+          <a class="work-version" href="https://github.com/yangsy57272/CollegeAtlas/releases/tag/v0.3.4">v0.3.4 <span aria-hidden="true">↗</span></a>
+        </header>
+        <p class="work-summary">A bilingual application planner that connects university research, major exploration, school lists, budgets, recommendations and deadlines across six application systems. It helps students turn a complex application season into manageable daily tasks.</p>
+        <div class="work-visual" data-evidence-group="CollegeAtlas desktop app">
+          <button class="evidence-shot work-main-shot" type="button" data-full="assets/projects/collegeatlas-action-centre.webp" data-caption="CollegeAtlas v0.3.4 action centre with fictional planning data, a missing-deadline warning and daily priorities.">
+            <img src="assets/projects/collegeatlas-action-centre.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="CollegeAtlas application action centre with a missing deadline warning and fictional daily tasks">
+            <span>Application action centre <span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="evidence-shot work-secondary-shot" type="button" data-full="assets/projects/collegeatlas-journey.webp" data-caption="CollegeAtlas v0.3.4 application journey, with progress and the next step side by side.">
+            <img src="assets/projects/collegeatlas-journey.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="CollegeAtlas application journey with progress and a suggested next action">
+            <span>Application journey and next action <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+        <div class="work-release">
+          <h4>In the current release</h4>
+          <ul>
+            <li>Two-column progress overview and a clearer next step.</li>
+            <li>Prominent reminders to verify missing application deadlines.</li>
+            <li>Simplified planning navigation, source-linked research and daily priorities.</li>
+          </ul>
+        </div>
+        <div class="work-actions">
+          <a class="work-primary" href="https://yangsy57272.github.io/CollegeAtlas/">Explore CollegeAtlas <span aria-hidden="true">↗</span></a>
+          <a class="work-secondary" href="https://github.com/yangsy57272/CollegeAtlas/releases/latest">Download</a>
+          <a class="work-secondary" href="https://github.com/yangsy57272/CollegeAtlas">Source code</a>
+        </div>
+        <div class="work-try">
+          <a href="https://yangsy57272.github.io/CollegeAtlas/demo.html">Try the interactive demo</a>
+          <a href="https://github.com/yangsy57272/CollegeAtlas/blob/main/docs/VERIFIED_DEADLINES.md">Read the deadline methodology</a>
+        </div>
+      </article>
+    </div>
+    <p class="work-caption">Actual application screenshots with fictional student data. Both projects are MIT-licensed, support English and Simplified Chinese, and are available for macOS, Windows and Linux.</p>
+
+    <div class="work-method">
+      <div>
+        <h3>What I care about when building</h3>
+        <p>I want students to be able to use the tools independently, understand where a suggestion comes from and keep control of their own work.</p>
+      </div>
+      <div class="work-method-grid">
+        <div><h4>Source traceability</h4><p>CollegeAtlas links research and deadline evidence to its sources, and flags information that still needs confirmation.</p><a href="https://github.com/yangsy57272/CollegeAtlas/blob/main/docs/VERIFIED_DEADLINES.md">Deadline verification</a></div>
+        <div><h4>Student ownership</h4><p>TrueDraft's offline worksheets and private library work without AI. The coaching tools are optional, with evaluation scenarios and limitations documented.</p><a href="https://github.com/yangsy57272/TrueDraft/blob/main/docs/AI_EVALUATION.md">AI evaluation</a></div>
+        <div><h4>Practical testing</h4><p>Fictional profiles test real workflows, including bilingual layouts, accessibility and local data preservation during upgrades.</p><a href="https://github.com/yangsy57272/TrueDraft/actions">TrueDraft checks</a> · <a href="https://github.com/yangsy57272/CollegeAtlas/actions">CollegeAtlas checks</a></div>
+      </div>
+    </div>
+
+    <div class="work-extra">
+      <div><h3>Vocab Adventure</h3><p>A small, free browser-based vocabulary trainer with flashcards, custom word lists, spaced review and quizzes.</p></div>
+      <div class="work-extra-links"><a href="https://yangsy57272.github.io/vocab-adventure/">Open app <span aria-hidden="true">↗</span></a><a href="https://github.com/yangsy57272/vocab-adventure">Source code</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" aria-labelledby="research-title">
+  <div class="section-inner">
+    <svg class="section-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-graph"></use></svg><div class="section-label">Research</div>
+    <h2 class="section-title" id="research-title">Questions I kept working on.</h2>
+    <div class="divider"></div>
+    <p class="evidence-intro">From combinatorial geometry and mathematical modeling to computer vision and hardware, I like seeing how a question becomes an experiment. Open any figure to examine the working pages, then use the arrow keys to move through its evidence.</p>
+    <nav class="research-index" aria-label="Research projects">
+      <a href="#no-three"><span>Combinatorial geometry</span><strong>No three in a line</strong><small>Sole-author paper</small></a>
+      <a href="#himcm-2025"><span>Mathematical modeling</span><strong>Building evacuation</strong><small>HiMCM 2025 finalist</small></a>
+      <a href="#himcm-2024"><span>Mathematical modeling</span><strong>Computing's footprint</strong><small>HiMCM 2024 team paper</small></a>
+      <a href="#scentsense"><span>Computer vision</span><strong>ScentSense</strong><small>Physical computing</small></a>
+      <a href="#greenvolt"><span>Energy engineering</span><strong>Greenvolt Spark</strong><small>Conrad China Silver</small></a>
+      <a href="#extended-essay"><span>Humanities</span><strong>Barbie &amp; consumer culture</strong><small>IB Extended Essay</small></a>
+    </nav>
+    <div class="research-cards">
+
+      <article class="research-card research-feature" id="no-three" data-evidence-group="No three in a line">
+        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-graph"/></svg>
+        <div><span class="research-tag">Combinatorial geometry · Sole-author paper</span><h3>No three in a line on 3 × n grids</h3><p>I spent days arranging dots on a three-row grid before I thought to number the columns. I wanted to know how many points I could place without three lying on a line. Once I numbered them, I could see that three points lined up when the middle column number was the average of the other two.</p>
+          <div class="research-result">
+            <div><span>Proved result</span><strong>f(3, <i>n</i>) = min(2<i>n</i>, 6)</strong></div>
+            <div><span>Computational enumeration</span><strong>1,397,685</strong><small>extremal configurations up to symmetry at 20 columns</small></div>
+          </div>
+          <p class="project-reflection">I wrote a Python program to explore grids up to twenty columns and used counting and explicit constructions to prove the result for any number of columns. The search gave me patterns to follow. The part I enjoyed most was finally being able to explain why the pattern had to hold.</p><a class="paper-link" href="assets/No-Three-In-Line.pdf" target="_blank" rel="noopener">Read the research paper · PDF <span aria-hidden="true">↗</span></a>
+          <a class="paper-link research-code-link" href="https://github.com/yangsy57272/yangsy57272/blob/main/scripts/verify_no_three_in_line.py" target="_blank" rel="noopener">Computational verification · Python <span aria-hidden="true">↗</span></a>
+          <div class="evidence-block">
+            <button class="evidence-shot research-signature" type="button" data-full="assets/projects/no-three-construction.webp" data-caption="Six-point construction on a three-row grid and the count of configurations modulo grid symmetries. The same construction works for every width of at least three.">
+              <img src="assets/projects/no-three-construction.webp" width="1440" height="768" alt="Six chosen points on a three-row grid, symmetry orbit, and configuration counts up to width twenty" loading="lazy" decoding="async">
+              <span>Construction, symmetry and enumeration <span aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+          <div class="evidence-block"><div class="evidence-heading"><span>Proofs become pictures</span><small>grid → symmetry → enumeration</small></div><div class="evidence-rail">
+            <button class="evidence-shot" type="button" data-full="assets/evidence/no-three-grid-transform.jpg" data-caption="Grid transformations used to compare configurations without recounting equivalent cases."><img src="assets/evidence/no-three-grid-transform.jpg" alt="No-three-in-line grid transformations" loading="lazy" decoding="async"><span>grid transforms</span></button>
+            <button class="evidence-shot" type="button" data-full="assets/evidence/no-three-symmetry.jpg" data-caption="The symmetry action behind the classification of configurations."><img src="assets/evidence/no-three-symmetry.jpg" alt="No-three-in-line symmetry action" loading="lazy" decoding="async"><span>symmetry action</span></button>
+            <button class="evidence-shot" type="button" data-full="assets/evidence/no-three-klein-four.jpg" data-caption="A visual construction of the Klein four-group used in the symmetry discussion."><img src="assets/evidence/no-three-klein-four.jpg" alt="Klein four-group diagram" loading="lazy" decoding="async"><span>Klein four</span></button>
+            <button class="evidence-shot" type="button" data-full="assets/evidence/no-three-dihedral.jpg" data-caption="A dihedral-symmetry lemma developed in the paper."><img src="assets/evidence/no-three-dihedral.jpg" alt="Dihedral symmetry lemma diagram" loading="lazy" decoding="async"><span>dihedral lemma</span></button>
+          </div></div>
+        </div>
+      </article>
+      <article class="research-card" id="himcm-2025">
+        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-graph"/></svg>
+        <div><span class="research-tag">HiMCM 2025 · Team paper</span><h3>Which room should a responder check next?</h3><p>As captain of our four-person HiMCM team, I helped build a model of how responders search a burning building as smoke spreads and visibility changes. We started out using different floor plans and time steps, so I helped us agree on assumptions before we combined our work. Our paper became one of 49 finalists among 1,091 teams.</p>
+          <p class="project-reflection">One result caught me off guard. Searching the most dangerous floor first could make the whole search take longer. We’d also assumed that opening a door wouldn’t change how smoke spread. I came away with two questions I’d want to answer before recommending a route. Who gets reached first, and how much does that answer depend on what we assumed about the building?</p><a class="paper-link" href="assets/HiMCM-2025-Paper.pdf" target="_blank" rel="noopener">Read the 2025 paper · PDF <span aria-hidden="true">↗</span></a>
+          <div class="evidence-block"><div class="evidence-heading"><span>Routes under pressure</span><small>building → agents → decisions</small></div><div class="evidence-rail" data-evidence-group="HiMCM 2025">
+            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2025-11.jpg" data-caption="The agent-based simulation flow from the 2025 paper."><img src="assets/evidence/himcm-2025-11.jpg" alt="HiMCM 2025 agent-based simulation flowchart" loading="lazy" decoding="async"><span>agent logic</span></button>
+            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2025-12.jpg" data-caption="A sample building plan translated into rooms, connections, and exits."><img src="assets/evidence/himcm-2025-12.jpg" alt="HiMCM 2025 building plan model" loading="lazy" decoding="async"><span>floor plan</span></button>
+            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2025-13.jpg" data-caption="Simulated responder paths through a more complex building layout."><img src="assets/evidence/himcm-2025-13.jpg" alt="HiMCM 2025 responder routes through a building" loading="lazy" decoding="async"><span>route test</span></button>
+            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2025-24.jpg" data-caption="The complete decision flow used by a responder agent."><img src="assets/evidence/himcm-2025-24.jpg" alt="HiMCM 2025 full responder decision flow" loading="lazy" decoding="async"><span>decision tree</span></button>
+          </div></div>
+        </div>
+      </article>
+      <article class="research-card" id="himcm-2024">
+        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-graph"/></svg>
+        <div><span class="research-tag">HiMCM 2024 · Team paper</span><h3>What does computing leave behind?</h3><p>As our HiMCM team’s captain in 2024, I worked with my teammates to follow high-performance computing through manufacturing, transport, use, and disposal. We modeled carbon emissions and water consumption and explored how hardware replacement and electricity sources could change the footprint by 2030.</p>
+          <p class="project-reflection">I’d usually thought about what a computer could do while it was running. This project made me look at what goes into building it, keeping it running, and eventually replacing it.</p><a class="paper-link" href="assets/HiMCM-2024-Paper.pdf" target="_blank" rel="noopener">Read the 2024 paper · PDF <span aria-hidden="true">↗</span></a>
+          <div class="evidence-block"><div class="evidence-heading"><span>Inside the model</span><small>assumptions → scenarios → forecasts</small></div><div class="evidence-rail" data-evidence-group="HiMCM 2024">
+            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2024-02.jpg" data-caption="Our lifecycle map for the environmental impact of high-performance computing."><img src="assets/evidence/himcm-2024-02.jpg" alt="HiMCM 2024 environmental impact model overview" loading="lazy" decoding="async"><span>model map</span></button>
+            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2024-09.jpg" data-caption="The model separates carbon emissions and water consumption across stages."><img src="assets/evidence/himcm-2024-09.jpg" alt="HiMCM 2024 emissions and water charts" loading="lazy" decoding="async"><span>two footprints</span></button>
+            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2024-11.jpg" data-caption="Projected environmental impact under different hardware and energy assumptions."><img src="assets/evidence/himcm-2024-11.jpg" alt="HiMCM 2024 projection curves" loading="lazy" decoding="async"><span>scenario curves</span></button>
+            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2024-14.jpg" data-caption="Comparison outputs used to test the replacement scenarios."><img src="assets/evidence/himcm-2024-14.jpg" alt="HiMCM 2024 comparison output" loading="lazy" decoding="async"><span>comparison</span></button>
+          </div></div>
+        </div>
+      </article>
+      <div class="research-card" id="scentsense">
+        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-flower"></use></svg>
+        <div>
+          <span class="research-tag" style="background:#e8f0fb; color:#1a4a8a;">Computer Vision · Live Device</span>
+          <h3>ScentSense — turning expression recognition into scent</h3>
+          <p>My partner and I built ScentSense to turn a facial-expression prediction into something you could experience away from a screen. I wrote the software, connected a camera and four scent channels to a Raspberry Pi, and worked through eight versions of the housing. When the scent kept changing with each new frame, I made the software vote across five frames before switching.</p>
+          <p class="project-reflection">At our demonstration at Zhuqiao Primary School, a student told me they were tired when the device read their expression as sad. The device was giving a steadier answer, and it could still get that answer wrong. If I build it again, I’d like to let people correct the label or pick a scent themselves.</p>
+          <p>Zhuqiao Primary School later purchased the device for RMB 4,000.</p>
+          <div class="research-meta">
+            <span class="meta-pill">Python</span>
+            <span class="meta-pill">EfficientNet-B0</span>
+            <span class="meta-pill">Raspberry Pi</span>
+            <span class="meta-pill">Computer Vision</span>
+            <span class="meta-pill">3D-printed enclosure</span>
+          </div>
+          <div class="evidence-block">
+            <div class="evidence-heading"><span>From my workbench</span><small>hardware → CAD → model</small></div>
+            <div class="evidence-rail" data-evidence-group="ScentSense">
+              <button class="evidence-shot evidence-wide" type="button" data-full="assets/evidence/scentsense-hardware.jpg" data-caption="The working ScentSense prototype: four scent channels, electronics, and a reused transparent shell."><img src="assets/evidence/scentsense-hardware.jpg" alt="ScentSense physical prototype with four scent channels and visible electronics" loading="lazy" decoding="async"><span>physical build</span></button>
+              <button class="evidence-shot" type="button" data-full="assets/evidence/scentsense-cad-front.jpg" data-caption="Front enclosure study from the casing iteration process."><img src="assets/evidence/scentsense-cad-front.jpg" alt="CAD study of the ScentSense enclosure front" loading="lazy" decoding="async"><span>casing study</span></button>
+              <button class="evidence-shot" type="button" data-full="assets/evidence/cv-architecture.jpg" data-caption="The expression-recognition system from input image to identity and emotion output."><img src="assets/evidence/cv-architecture.jpg" alt="Facial expression recognition system architecture diagram" loading="lazy" decoding="async"><span>model pipeline</span></button>
+              <button class="evidence-shot" type="button" data-full="assets/evidence/cv-confusion-matrix.jpg" data-caption="FER-2013 validation confusion matrix used to see which expressions the model mixed up."><img src="assets/evidence/cv-confusion-matrix.jpg" alt="FER-2013 validation confusion matrix" loading="lazy" decoding="async"><span>error map</span></button>
+              <button class="evidence-shot" type="button" data-full="assets/evidence/scentsense-poster-01.jpg" data-caption="The complete ScentSense project poster, bringing the hardware, recognition pipeline, and evaluation into one page."><img src="assets/evidence/scentsense-poster-01.jpg" alt="Full ScentSense project poster" loading="lazy" decoding="async"><span>project poster</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="research-card" id="greenvolt">
+        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-plums"></use></svg>
+        <div>
+          <span class="research-tag" style="background:#ddf2ee; color:#0f5a50;">Energy Engineering</span>
+          <h3>Greenvolt Spark — a wave-powered monitoring prototype</h3>
+          <p>My teammate and I built Greenvolt Spark to see whether wave energy could power coastal warning sensors. I led the market research and business planning, designed the parts in CAD, and built the physical prototype. My teammate focused on the engineering principles and technical feasibility. We presented it together at the Conrad Challenge and received a silver medal.</p>
+          <p class="project-reflection">At our presentation, Dr. Cui Lin suggested testing it in a wave tank. I liked that the conversation ended with a practical question we could investigate. We’d built a prototype we could explain to a panel. The next thing I wanted to know was how it would behave under more realistic wave conditions.</p>
+          <div class="research-meta">
+            <span class="meta-pill">TENG</span>
+            <span class="meta-pill">SolidWorks</span>
+            <span class="meta-pill">3D Printing</span>
+            <span class="meta-pill">Energy Harvesting</span>
+            <span class="meta-pill">Conrad Silver Award</span>
+          </div>
+          <div class="evidence-block">
+            <div class="evidence-heading"><span>Prototype, not a rendering</span><small>wiring → generator → control</small></div>
+            <div class="evidence-rail" data-evidence-group="Greenvolt Spark">
+              <button class="evidence-shot evidence-wide" type="button" data-full="assets/evidence/greenvolt-generator.jpg" data-caption="The wave-energy generator mounted on its transparent test frame."><img src="assets/evidence/greenvolt-generator.jpg" alt="Greenvolt Spark wave-energy generator prototype" loading="lazy" decoding="async"><span>generator rig</span></button>
+              <button class="evidence-shot" type="button" data-full="assets/evidence/greenvolt-wiring.jpg" data-caption="A close view of the wiring and circular harvesting element during assembly."><img src="assets/evidence/greenvolt-wiring.jpg" alt="Greenvolt Spark wiring and harvesting element" loading="lazy" decoding="async"><span>assembly</span></button>
+              <button class="evidence-shot" type="button" data-full="assets/evidence/greenvolt-esp32.jpg" data-caption="The ESP32 control and transmission module on the prototype base."><img src="assets/evidence/greenvolt-esp32.jpg" alt="ESP32 module on Greenvolt Spark prototype" loading="lazy" decoding="async"><span>ESP32 control</span></button>
+              <button class="evidence-shot" type="button" data-full="assets/evidence/greenvolt-module.jpg" data-caption="A close-up of the modular electronics and connections used during testing."><img src="assets/evidence/greenvolt-module.jpg" alt="Modular Greenvolt Spark electronics" loading="lazy" decoding="async"><span>test module</span></button>
+              <button class="evidence-shot" type="button" data-full="assets/evidence/admission/greenvolt-exhibition.jpg" data-caption="Sharing Greenvolt Spark at the Conrad exhibition, with the prototype and our design board side by side."><img src="assets/evidence/admission/greenvolt-exhibition.jpg" alt="Wendy and her teammate presenting Greenvolt Spark at the Conrad exhibition" loading="lazy" decoding="async"><span>exhibition day</span></button>
+              <button class="evidence-shot" type="button" data-full="assets/evidence/admission/greenvolt-ceremony.jpg" data-caption="Receiving recognition for Greenvolt Spark after the build and presentation process."><img src="assets/evidence/admission/greenvolt-ceremony.jpg" alt="Greenvolt Spark team receiving recognition at the Conrad event" loading="lazy" decoding="async"><span>the team</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <article class="research-card" id="extended-essay">
+        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-notebook"/></svg>
+        <div><span class="research-tag">English B · Extended Essay</span><h3>Barbie, irony &amp; the things we’re sold</h3><p>In my English B Extended Essay, I wanted to know how Barbie could question consumer culture while making its own brand more appealing. I looked closely at the rehearsed perfection of Barbie Land, Gloria’s monologue, and Ken’s Kendom.</p>
+          <p class="project-reflection">I spent long afternoons in a café with this essay. The longer I worked on it, the more often I scrolled back to my thesis, unsure I still agreed with it. I wanted to give myself time to follow that uncertainty before settling on an argument.</p><a class="paper-link" href="assets/Barbie-Extended-Essay.pdf" target="_blank" rel="noopener">Read my Extended Essay · PDF <span aria-hidden="true">↗</span></a>
+          <details class="paper-leafthrough"><summary><span>Leaf through all 18 pages</span><small>complete essay preview</small></summary><div class="paper-page-rail evidence-rail" data-evidence-group="Extended Essay">
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-01.jpg" data-caption="Extended Essay — page 1 of 18"><img src="assets/evidence/ee-01.jpg" alt="Extended Essay page 1" loading="lazy" decoding="async"><span>01</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-02.jpg" data-caption="Extended Essay — page 2 of 18"><img src="assets/evidence/ee-02.jpg" alt="Extended Essay page 2" loading="lazy" decoding="async"><span>02</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-03.jpg" data-caption="Extended Essay — page 3 of 18"><img src="assets/evidence/ee-03.jpg" alt="Extended Essay page 3" loading="lazy" decoding="async"><span>03</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-04.jpg" data-caption="Extended Essay — page 4 of 18"><img src="assets/evidence/ee-04.jpg" alt="Extended Essay page 4" loading="lazy" decoding="async"><span>04</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-05.jpg" data-caption="Extended Essay — page 5 of 18"><img src="assets/evidence/ee-05.jpg" alt="Extended Essay page 5" loading="lazy" decoding="async"><span>05</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-06.jpg" data-caption="Extended Essay — page 6 of 18"><img src="assets/evidence/ee-06.jpg" alt="Extended Essay page 6" loading="lazy" decoding="async"><span>06</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-07.jpg" data-caption="Extended Essay — page 7 of 18"><img src="assets/evidence/ee-07.jpg" alt="Extended Essay page 7" loading="lazy" decoding="async"><span>07</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-08.jpg" data-caption="Extended Essay — page 8 of 18"><img src="assets/evidence/ee-08.jpg" alt="Extended Essay page 8" loading="lazy" decoding="async"><span>08</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-09.jpg" data-caption="Extended Essay — page 9 of 18"><img src="assets/evidence/ee-09.jpg" alt="Extended Essay page 9" loading="lazy" decoding="async"><span>09</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-10.jpg" data-caption="Extended Essay — page 10 of 18"><img src="assets/evidence/ee-10.jpg" alt="Extended Essay page 10" loading="lazy" decoding="async"><span>10</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-11.jpg" data-caption="Extended Essay — page 11 of 18"><img src="assets/evidence/ee-11.jpg" alt="Extended Essay page 11" loading="lazy" decoding="async"><span>11</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-12.jpg" data-caption="Extended Essay — page 12 of 18"><img src="assets/evidence/ee-12.jpg" alt="Extended Essay page 12" loading="lazy" decoding="async"><span>12</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-13.jpg" data-caption="Extended Essay — page 13 of 18"><img src="assets/evidence/ee-13.jpg" alt="Extended Essay page 13" loading="lazy" decoding="async"><span>13</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-14.jpg" data-caption="Extended Essay — page 14 of 18"><img src="assets/evidence/ee-14.jpg" alt="Extended Essay page 14" loading="lazy" decoding="async"><span>14</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-15.jpg" data-caption="Extended Essay — page 15 of 18"><img src="assets/evidence/ee-15.jpg" alt="Extended Essay page 15" loading="lazy" decoding="async"><span>15</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-16.jpg" data-caption="Extended Essay — page 16 of 18"><img src="assets/evidence/ee-16.jpg" alt="Extended Essay page 16" loading="lazy" decoding="async"><span>16</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-17.jpg" data-caption="Extended Essay — page 17 of 18"><img src="assets/evidence/ee-17.jpg" alt="Extended Essay page 17" loading="lazy" decoding="async"><span>17</span></button>
+            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-18.jpg" data-caption="Extended Essay — page 18 of 18"><img src="assets/evidence/ee-18.jpg" alt="Extended Essay page 18" loading="lazy" decoding="async"><span>18</span></button>
+          </div></details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="wendys-desk" class="desk" aria-labelledby="desk-title">
   <header class="desk-header">
     <div>
@@ -1069,7 +1342,7 @@
       <ul id="desk-index-list"></ul>
     </details>
   </div>
-  <noscript><p><a href="photography.html">The Film Archive</a> · <a href="#research">Research</a> · <a href="#curiosity">Personal stories</a> · <a href="#music">Songs</a></p></noscript>
+  <noscript><p><a href="photography.html">The Film Archive</a> · <a href="#projects">Projects</a> · <a href="#research">Research</a> · <a href="#curiosity">Personal stories</a> · <a href="#music">Songs</a></p></noscript>
 </section>
 
 <!-- A film that plays independently of page scrolling. -->
@@ -1589,137 +1862,6 @@
   </div>
 </section>
 
-<!-- RESEARCH -->
-<section id="research">
-  <div class="section-inner">
-    <svg class="section-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-graph"></use></svg><div class="section-label">Research</div>
-    <h2 class="section-title">Questions I kept working on</h2>
-    <div class="divider"></div>
-    <p class="evidence-intro">The papers are useful, but the working pages tell the story faster. Open any image to look closer, then move through the set with the arrow keys.</p>
-    <div class="research-cards">
-
-      <div class="research-card">
-        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-flower"></use></svg>
-        <div>
-          <span class="research-tag" style="background:#e8f0fb; color:#1a4a8a;">Computer Vision · Live Device</span>
-          <h3>ScentSense — turning expression recognition into scent</h3>
-          <p>My partner and I built ScentSense to turn a facial-expression prediction into something you could experience away from a screen. I wrote the software, connected a camera and four scent channels to a Raspberry Pi, and worked through eight versions of the housing. When the scent kept changing with each new frame, I made the software vote across five frames before switching.</p>
-          <p class="project-reflection">At our demonstration at Zhuqiao Primary School, a student told me they were tired when the device read their expression as sad. The device was giving a steadier answer, and it could still get that answer wrong. If I build it again, I’d like to let people correct the label or pick a scent themselves.</p>
-          <p>Zhuqiao Primary School later purchased the device for RMB 4,000.</p>
-          <div class="research-meta">
-            <span class="meta-pill">Python</span>
-            <span class="meta-pill">EfficientNet-B0</span>
-            <span class="meta-pill">Raspberry Pi</span>
-            <span class="meta-pill">Computer Vision</span>
-            <span class="meta-pill">3D-printed enclosure</span>
-          </div>
-          <div class="evidence-block">
-            <div class="evidence-heading"><span>From my workbench</span><small>hardware → CAD → model</small></div>
-            <div class="evidence-rail" data-evidence-group="ScentSense">
-              <button class="evidence-shot evidence-wide" type="button" data-full="assets/evidence/scentsense-hardware.jpg" data-caption="The working ScentSense prototype: four scent channels, electronics, and a reused transparent shell."><img src="assets/evidence/scentsense-hardware.jpg" alt="ScentSense physical prototype with four scent channels and visible electronics" loading="lazy" decoding="async"><span>physical build</span></button>
-              <button class="evidence-shot" type="button" data-full="assets/evidence/scentsense-cad-front.jpg" data-caption="Front enclosure study from the casing iteration process."><img src="assets/evidence/scentsense-cad-front.jpg" alt="CAD study of the ScentSense enclosure front" loading="lazy" decoding="async"><span>casing study</span></button>
-              <button class="evidence-shot" type="button" data-full="assets/evidence/cv-architecture.jpg" data-caption="The expression-recognition system from input image to identity and emotion output."><img src="assets/evidence/cv-architecture.jpg" alt="Facial expression recognition system architecture diagram" loading="lazy" decoding="async"><span>model pipeline</span></button>
-              <button class="evidence-shot" type="button" data-full="assets/evidence/cv-confusion-matrix.jpg" data-caption="FER-2013 validation confusion matrix used to see which expressions the model mixed up."><img src="assets/evidence/cv-confusion-matrix.jpg" alt="FER-2013 validation confusion matrix" loading="lazy" decoding="async"><span>error map</span></button>
-              <button class="evidence-shot" type="button" data-full="assets/evidence/scentsense-poster-01.jpg" data-caption="The complete ScentSense project poster, bringing the hardware, recognition pipeline, and evaluation into one page."><img src="assets/evidence/scentsense-poster-01.jpg" alt="Full ScentSense project poster" loading="lazy" decoding="async"><span>project poster</span></button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <article class="research-card">
-        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-graph"/></svg>
-        <div><span class="research-tag">HiMCM 2024 · Team paper</span><h3>What does computing leave behind?</h3><p>As our HiMCM team’s captain in 2024, I worked with my teammates to follow high-performance computing through manufacturing, transport, use, and disposal. We modeled carbon emissions and water consumption and explored how hardware replacement and electricity sources could change the footprint by 2030.</p>
-          <p class="project-reflection">I’d usually thought about what a computer could do while it was running. This project made me look at what goes into building it, keeping it running, and eventually replacing it.</p><a class="paper-link" href="assets/HiMCM-2024-Paper.pdf" target="_blank" rel="noopener">Read the 2024 paper · PDF <span aria-hidden="true">↗</span></a>
-          <div class="evidence-block"><div class="evidence-heading"><span>Inside the model</span><small>assumptions → scenarios → forecasts</small></div><div class="evidence-rail" data-evidence-group="HiMCM 2024">
-            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2024-02.jpg" data-caption="Our lifecycle map for the environmental impact of high-performance computing."><img src="assets/evidence/himcm-2024-02.jpg" alt="HiMCM 2024 environmental impact model overview" loading="lazy" decoding="async"><span>model map</span></button>
-            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2024-09.jpg" data-caption="The model separates carbon emissions and water consumption across stages."><img src="assets/evidence/himcm-2024-09.jpg" alt="HiMCM 2024 emissions and water charts" loading="lazy" decoding="async"><span>two footprints</span></button>
-            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2024-11.jpg" data-caption="Projected environmental impact under different hardware and energy assumptions."><img src="assets/evidence/himcm-2024-11.jpg" alt="HiMCM 2024 projection curves" loading="lazy" decoding="async"><span>scenario curves</span></button>
-            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2024-14.jpg" data-caption="Comparison outputs used to test the replacement scenarios."><img src="assets/evidence/himcm-2024-14.jpg" alt="HiMCM 2024 comparison output" loading="lazy" decoding="async"><span>comparison</span></button>
-          </div></div>
-        </div>
-      </article>
-      <article class="research-card">
-        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-graph"/></svg>
-        <div><span class="research-tag">HiMCM 2025 · Team paper</span><h3>Which room should a responder check next?</h3><p>As captain of our four-person HiMCM team, I helped build a model of how responders search a burning building as smoke spreads and visibility changes. We started out using different floor plans and time steps, so I helped us agree on assumptions before we combined our work. Our paper became one of 49 finalists among 1,091 teams.</p>
-          <p class="project-reflection">One result caught me off guard. Searching the most dangerous floor first could make the whole search take longer. We’d also assumed that opening a door wouldn’t change how smoke spread. I came away with two questions I’d want to answer before recommending a route. Who gets reached first, and how much does that answer depend on what we assumed about the building?</p><a class="paper-link" href="assets/HiMCM-2025-Paper.pdf" target="_blank" rel="noopener">Read the 2025 paper · PDF <span aria-hidden="true">↗</span></a>
-          <div class="evidence-block"><div class="evidence-heading"><span>Routes under pressure</span><small>building → agents → decisions</small></div><div class="evidence-rail" data-evidence-group="HiMCM 2025">
-            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2025-11.jpg" data-caption="The agent-based simulation flow from the 2025 paper."><img src="assets/evidence/himcm-2025-11.jpg" alt="HiMCM 2025 agent-based simulation flowchart" loading="lazy" decoding="async"><span>agent logic</span></button>
-            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2025-12.jpg" data-caption="A sample building plan translated into rooms, connections, and exits."><img src="assets/evidence/himcm-2025-12.jpg" alt="HiMCM 2025 building plan model" loading="lazy" decoding="async"><span>floor plan</span></button>
-            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2025-13.jpg" data-caption="Simulated responder paths through a more complex building layout."><img src="assets/evidence/himcm-2025-13.jpg" alt="HiMCM 2025 responder routes through a building" loading="lazy" decoding="async"><span>route test</span></button>
-            <button class="evidence-shot" type="button" data-full="assets/evidence/himcm-2025-24.jpg" data-caption="The complete decision flow used by a responder agent."><img src="assets/evidence/himcm-2025-24.jpg" alt="HiMCM 2025 full responder decision flow" loading="lazy" decoding="async"><span>decision tree</span></button>
-          </div></div>
-        </div>
-      </article>
-      <article class="research-card">
-        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-notebook"/></svg>
-        <div><span class="research-tag">English B · Extended Essay</span><h3>Barbie, irony &amp; the things we’re sold</h3><p>In my English B Extended Essay, I wanted to know how Barbie could question consumer culture while making its own brand more appealing. I looked closely at the rehearsed perfection of Barbie Land, Gloria’s monologue, and Ken’s Kendom.</p>
-          <p class="project-reflection">I spent long afternoons in a café with this essay. The longer I worked on it, the more often I scrolled back to my thesis, unsure I still agreed with it. I wanted to give myself time to follow that uncertainty before settling on an argument.</p><a class="paper-link" href="assets/Barbie-Extended-Essay.pdf" target="_blank" rel="noopener">Read my Extended Essay · PDF <span aria-hidden="true">↗</span></a>
-          <details class="paper-leafthrough"><summary><span>Leaf through all 18 pages</span><small>complete essay preview</small></summary><div class="paper-page-rail evidence-rail" data-evidence-group="Extended Essay">
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-01.jpg" data-caption="Extended Essay — page 1 of 18"><img src="assets/evidence/ee-01.jpg" alt="Extended Essay page 1" loading="lazy" decoding="async"><span>01</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-02.jpg" data-caption="Extended Essay — page 2 of 18"><img src="assets/evidence/ee-02.jpg" alt="Extended Essay page 2" loading="lazy" decoding="async"><span>02</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-03.jpg" data-caption="Extended Essay — page 3 of 18"><img src="assets/evidence/ee-03.jpg" alt="Extended Essay page 3" loading="lazy" decoding="async"><span>03</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-04.jpg" data-caption="Extended Essay — page 4 of 18"><img src="assets/evidence/ee-04.jpg" alt="Extended Essay page 4" loading="lazy" decoding="async"><span>04</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-05.jpg" data-caption="Extended Essay — page 5 of 18"><img src="assets/evidence/ee-05.jpg" alt="Extended Essay page 5" loading="lazy" decoding="async"><span>05</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-06.jpg" data-caption="Extended Essay — page 6 of 18"><img src="assets/evidence/ee-06.jpg" alt="Extended Essay page 6" loading="lazy" decoding="async"><span>06</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-07.jpg" data-caption="Extended Essay — page 7 of 18"><img src="assets/evidence/ee-07.jpg" alt="Extended Essay page 7" loading="lazy" decoding="async"><span>07</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-08.jpg" data-caption="Extended Essay — page 8 of 18"><img src="assets/evidence/ee-08.jpg" alt="Extended Essay page 8" loading="lazy" decoding="async"><span>08</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-09.jpg" data-caption="Extended Essay — page 9 of 18"><img src="assets/evidence/ee-09.jpg" alt="Extended Essay page 9" loading="lazy" decoding="async"><span>09</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-10.jpg" data-caption="Extended Essay — page 10 of 18"><img src="assets/evidence/ee-10.jpg" alt="Extended Essay page 10" loading="lazy" decoding="async"><span>10</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-11.jpg" data-caption="Extended Essay — page 11 of 18"><img src="assets/evidence/ee-11.jpg" alt="Extended Essay page 11" loading="lazy" decoding="async"><span>11</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-12.jpg" data-caption="Extended Essay — page 12 of 18"><img src="assets/evidence/ee-12.jpg" alt="Extended Essay page 12" loading="lazy" decoding="async"><span>12</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-13.jpg" data-caption="Extended Essay — page 13 of 18"><img src="assets/evidence/ee-13.jpg" alt="Extended Essay page 13" loading="lazy" decoding="async"><span>13</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-14.jpg" data-caption="Extended Essay — page 14 of 18"><img src="assets/evidence/ee-14.jpg" alt="Extended Essay page 14" loading="lazy" decoding="async"><span>14</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-15.jpg" data-caption="Extended Essay — page 15 of 18"><img src="assets/evidence/ee-15.jpg" alt="Extended Essay page 15" loading="lazy" decoding="async"><span>15</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-16.jpg" data-caption="Extended Essay — page 16 of 18"><img src="assets/evidence/ee-16.jpg" alt="Extended Essay page 16" loading="lazy" decoding="async"><span>16</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-17.jpg" data-caption="Extended Essay — page 17 of 18"><img src="assets/evidence/ee-17.jpg" alt="Extended Essay page 17" loading="lazy" decoding="async"><span>17</span></button>
-            <button class="evidence-shot paper-page" type="button" data-full="assets/evidence/ee-18.jpg" data-caption="Extended Essay — page 18 of 18"><img src="assets/evidence/ee-18.jpg" alt="Extended Essay page 18" loading="lazy" decoding="async"><span>18</span></button>
-          </div></details>
-        </div>
-      </article>
-      <article class="research-card" id="no-three">
-        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-graph"/></svg>
-        <div><span class="research-tag">Combinatorial geometry</span><h3>No three in a line</h3><p>I spent days arranging dots on a three-row grid before I thought to number the columns. I wanted to know how many points I could place without three lying on a line. Once I numbered them, I could see that three points lined up when the middle column number was the average of the other two.</p>
-          <p class="project-reflection">I wrote a Python program to explore grids up to twenty columns and used counting and explicit constructions to prove the result for any number of columns. The search gave me patterns to follow. The part I enjoyed most was finally being able to explain why the pattern had to hold.</p><a class="paper-link" href="assets/No-Three-In-Line.pdf" target="_blank" rel="noopener">Read the research paper · PDF <span aria-hidden="true">↗</span></a>
-          <div class="evidence-block"><div class="evidence-heading"><span>Proofs become pictures</span><small>grid → symmetry → enumeration</small></div><div class="evidence-rail" data-evidence-group="No three in a line">
-            <button class="evidence-shot" type="button" data-full="assets/evidence/no-three-grid-transform.jpg" data-caption="Grid transformations used to compare configurations without recounting equivalent cases."><img src="assets/evidence/no-three-grid-transform.jpg" alt="No-three-in-line grid transformations" loading="lazy" decoding="async"><span>grid transforms</span></button>
-            <button class="evidence-shot" type="button" data-full="assets/evidence/no-three-symmetry.jpg" data-caption="The symmetry action behind the classification of configurations."><img src="assets/evidence/no-three-symmetry.jpg" alt="No-three-in-line symmetry action" loading="lazy" decoding="async"><span>symmetry action</span></button>
-            <button class="evidence-shot" type="button" data-full="assets/evidence/no-three-klein-four.jpg" data-caption="A visual construction of the Klein four-group used in the symmetry discussion."><img src="assets/evidence/no-three-klein-four.jpg" alt="Klein four-group diagram" loading="lazy" decoding="async"><span>Klein four</span></button>
-            <button class="evidence-shot" type="button" data-full="assets/evidence/no-three-dihedral.jpg" data-caption="A dihedral-symmetry lemma developed in the paper."><img src="assets/evidence/no-three-dihedral.jpg" alt="Dihedral symmetry lemma diagram" loading="lazy" decoding="async"><span>dihedral lemma</span></button>
-          </div></div>
-        </div>
-      </article>
-      <div class="research-card">
-        <svg class="project-sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#memory-plums"></use></svg>
-        <div>
-          <span class="research-tag" style="background:#ddf2ee; color:#0f5a50;">Energy Engineering</span>
-          <h3>Greenvolt Spark — a wave-powered monitoring prototype</h3>
-          <p>My teammate and I built Greenvolt Spark to see whether wave energy could power coastal warning sensors. I led the market research and business planning, designed the parts in CAD, and built the physical prototype. My teammate focused on the engineering principles and technical feasibility. We presented it together at the Conrad Challenge and received a silver medal.</p>
-          <p class="project-reflection">At our presentation, Dr. Cui Lin suggested testing it in a wave tank. I liked that the conversation ended with a practical question we could investigate. We’d built a prototype we could explain to a panel. The next thing I wanted to know was how it would behave under more realistic wave conditions.</p>
-          <div class="research-meta">
-            <span class="meta-pill">TENG</span>
-            <span class="meta-pill">SolidWorks</span>
-            <span class="meta-pill">3D Printing</span>
-            <span class="meta-pill">Energy Harvesting</span>
-            <span class="meta-pill">Conrad Silver Award</span>
-          </div>
-          <div class="evidence-block">
-            <div class="evidence-heading"><span>Prototype, not a rendering</span><small>wiring → generator → control</small></div>
-            <div class="evidence-rail" data-evidence-group="Greenvolt Spark">
-              <button class="evidence-shot evidence-wide" type="button" data-full="assets/evidence/greenvolt-generator.jpg" data-caption="The wave-energy generator mounted on its transparent test frame."><img src="assets/evidence/greenvolt-generator.jpg" alt="Greenvolt Spark wave-energy generator prototype" loading="lazy" decoding="async"><span>generator rig</span></button>
-              <button class="evidence-shot" type="button" data-full="assets/evidence/greenvolt-wiring.jpg" data-caption="A close view of the wiring and circular harvesting element during assembly."><img src="assets/evidence/greenvolt-wiring.jpg" alt="Greenvolt Spark wiring and harvesting element" loading="lazy" decoding="async"><span>assembly</span></button>
-              <button class="evidence-shot" type="button" data-full="assets/evidence/greenvolt-esp32.jpg" data-caption="The ESP32 control and transmission module on the prototype base."><img src="assets/evidence/greenvolt-esp32.jpg" alt="ESP32 module on Greenvolt Spark prototype" loading="lazy" decoding="async"><span>ESP32 control</span></button>
-              <button class="evidence-shot" type="button" data-full="assets/evidence/greenvolt-module.jpg" data-caption="A close-up of the modular electronics and connections used during testing."><img src="assets/evidence/greenvolt-module.jpg" alt="Modular Greenvolt Spark electronics" loading="lazy" decoding="async"><span>test module</span></button>
-              <button class="evidence-shot" type="button" data-full="assets/evidence/admission/greenvolt-exhibition.jpg" data-caption="Sharing Greenvolt Spark at the Conrad exhibition, with the prototype and our design board side by side."><img src="assets/evidence/admission/greenvolt-exhibition.jpg" alt="Wendy and her teammate presenting Greenvolt Spark at the Conrad exhibition" loading="lazy" decoding="async"><span>exhibition day</span></button>
-              <button class="evidence-shot" type="button" data-full="assets/evidence/admission/greenvolt-ceremony.jpg" data-caption="Receiving recognition for Greenvolt Spark after the build and presentation process."><img src="assets/evidence/admission/greenvolt-ceremony.jpg" alt="Greenvolt Spark team receiving recognition at the Conrad event" loading="lazy" decoding="async"><span>the team</span></button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 <!-- PLAYGROUND -->
 <section id="playground">
   <div class="section-inner">
@@ -2117,7 +2259,7 @@
 
 <div id="palette" role="dialog" aria-label="Quick search">
   <div class="palette-box">
-    <input id="palette-input" type="text" placeholder="Search sections, awards, papers, photos…" autocomplete="off" aria-label="Search">
+    <input id="palette-input" type="text" placeholder="Search projects, sections, awards, papers…" autocomplete="off" aria-label="Search">
     <ul id="palette-list" role="listbox"></ul>
     <div class="palette-foot"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span><span>tip: press / anywhere</span></div>
   </div>
@@ -2614,7 +2756,20 @@
   const palette = document.getElementById('palette');
   const pInput = document.getElementById('palette-input');
   const pList = document.getElementById('palette-list');
-  const sectionItem = (ic, label, id) => ({ ic, label, grp: 'Go to', run: () => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }) });
+  const sectionItem = (ic, label, id) => ({
+    ic, label, grp: 'Go to', run: () => {
+      const destination = document.getElementById(id);
+      if (!destination) return;
+      if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      const heading = destination.querySelector('h1, h2, h3') || destination;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      destination.scrollIntoView({
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+  });
   const ITEMS = [
     sectionItem('👋', 'About me', 'about'),
     sectionItem('▶', 'The robot and me — watch the film', 'chapters'),
@@ -2623,7 +2778,10 @@
     sectionItem('✉', 'Wendy’s Desk and souvenirs', 'wendys-desk'),
     sectionItem('🎓', 'Education & teacher comments', 'education'),
     sectionItem('↗', 'How my interests connect', 'achievements'),
-    sectionItem('🔬', 'Research projects', 'research'),
+    sectionItem('↗', 'Open-source software projects', 'projects'),
+    sectionItem('↗', 'TrueDraft — writing studio', 'truedraft-project'),
+    sectionItem('↗', 'CollegeAtlas — application planner', 'collegeatlas-project'),
+    sectionItem('🔬', 'Research projects and papers', 'research'),
     sectionItem('🎮', 'Playground', 'playground'),
     sectionItem('♫', 'Music & songwriting', 'music'),
     sectionItem('🧭', 'Activities', 'activities'),
@@ -2680,7 +2838,7 @@
     pInput.focus();
   }
   function closePalette() { palette.classList.remove('open'); }
-  function runItem(it) { closePalette(); menu.classList.remove('open'); it.run(); }
+  function runItem(it) { closePalette(); it.run(); }
   document.getElementById('palette-open').addEventListener('click', openPalette);
   palette.addEventListener('click', e => { if (e.target === palette) closePalette(); });
   pInput.addEventListener('input', () => { sel = 0; renderPalette(); });
